@@ -1,0 +1,249 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > MessageController</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.coms3090.musicmingle.websockets.chat</a>
+</div>
+
+<h1>Coverage Summary for Class: MessageController (com.coms3090.musicmingle.websockets.chat)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">MessageController</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    9.1%
+  </span>
+  <span class="absValue">
+    (1/11)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/10)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    3%
+  </span>
+  <span class="absValue">
+    (1/33)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.coms3090.musicmingle.websockets.chat;
+&nbsp;
+&nbsp;import io.swagger.v3.oas.annotations.Operation;
+&nbsp;import io.swagger.v3.oas.annotations.Parameter;
+&nbsp;import io.swagger.v3.oas.annotations.responses.ApiResponse;
+&nbsp;import io.swagger.v3.oas.annotations.responses.ApiResponses;
+&nbsp;import io.swagger.v3.oas.annotations.parameters.RequestBody;
+&nbsp;import org.springframework.beans.factory.annotation.Autowired;
+&nbsp;import org.springframework.http.ResponseEntity;
+&nbsp;import org.springframework.web.bind.annotation.*;
+&nbsp;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;@RestController
+&nbsp;@RequestMapping(&quot;/messages&quot;)
+<b class="fc">&nbsp;public class MessageController {</b>
+&nbsp;
+&nbsp;    @Autowired
+&nbsp;    private MessageRepository messageRepo;
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Get all messages&quot;, description = &quot;Returns a list of all messages.&quot;)
+&nbsp;    @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Successfully retrieved messages&quot;)
+&nbsp;    @GetMapping
+&nbsp;    public List&lt;Message&gt; getAllMessages() {
+<b class="nc">&nbsp;        return messageRepo.findAll();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Get a message by ID&quot;, description = &quot;Returns a message by its ID.&quot;)
+&nbsp;    @ApiResponses({
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Message found&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Message not found&quot;)
+&nbsp;    })
+&nbsp;    @GetMapping(&quot;/{id}&quot;)
+&nbsp;    public ResponseEntity&lt;Message&gt; getMessageById(@Parameter(description = &quot;Message ID&quot;) @PathVariable Long id) {
+<b class="nc">&nbsp;        return messageRepo.findById(id)</b>
+<b class="nc">&nbsp;                .map(ResponseEntity::ok)</b>
+<b class="nc">&nbsp;                .orElse(ResponseEntity.notFound().build());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Create a new message&quot;, description = &quot;Creates and returns the created message.&quot;)
+&nbsp;    @ApiResponse(responseCode = &quot;201&quot;, description = &quot;Message created successfully&quot;)
+&nbsp;    @PostMapping
+&nbsp;    public Message createMessage(@RequestBody(description = &quot;Message object to create&quot;) @org.springframework.web.bind.annotation.RequestBody Message message) {
+<b class="nc">&nbsp;        return messageRepo.save(message);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Update a message&quot;, description = &quot;Updates an existing message.&quot;)
+&nbsp;    @ApiResponses({
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Message updated successfully&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Message not found&quot;)
+&nbsp;    })
+&nbsp;    @PutMapping(&quot;/{id}&quot;)
+&nbsp;    public ResponseEntity&lt;Message&gt; updateMessage(
+&nbsp;            @Parameter(description = &quot;Message ID&quot;) @PathVariable Long id,
+&nbsp;            @RequestBody(description = &quot;Updated message&quot;) @org.springframework.web.bind.annotation.RequestBody Message messageDetails) {
+&nbsp;
+<b class="nc">&nbsp;        return messageRepo.findById(id)</b>
+<b class="nc">&nbsp;                .map(message -&gt; {</b>
+<b class="nc">&nbsp;                    message.setContent(messageDetails.getContent());</b>
+<b class="nc">&nbsp;                    message.setRead(messageDetails.isRead());</b>
+<b class="nc">&nbsp;                    message.setDirectMessage(messageDetails.isDirectMessage());</b>
+<b class="nc">&nbsp;                    message.setRecipient(messageDetails.getRecipient());</b>
+<b class="nc">&nbsp;                    return ResponseEntity.ok(messageRepo.save(message));</b>
+&nbsp;                })
+<b class="nc">&nbsp;                .orElse(ResponseEntity.notFound().build());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Partially update a message&quot;, description = &quot;Updates specific fields of an existing message.&quot;)
+&nbsp;    @ApiResponses({
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Message updated successfully&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Message not found&quot;)
+&nbsp;    })
+&nbsp;    @PatchMapping(&quot;/{id}&quot;)
+&nbsp;    public ResponseEntity&lt;Message&gt; patchMessage(
+&nbsp;            @Parameter(description = &quot;Message ID&quot;) @PathVariable Long id,
+&nbsp;            @RequestBody(description = &quot;Message fields to update&quot;) @org.springframework.web.bind.annotation.RequestBody Message messageDetails) {
+&nbsp;
+<b class="nc">&nbsp;        return messageRepo.findById(id)</b>
+<b class="nc">&nbsp;                .map(message -&gt; {</b>
+<b class="nc">&nbsp;                    if (messageDetails.getContent() != null) {</b>
+<b class="nc">&nbsp;                        message.setContent(messageDetails.getContent());</b>
+&nbsp;                    }
+&nbsp;                    // Only update read status if explicitly set in the request
+<b class="nc">&nbsp;                    if (messageDetails.isRead() != message.isRead()) {</b>
+<b class="nc">&nbsp;                        message.setRead(messageDetails.isRead());</b>
+&nbsp;                    }
+<b class="nc">&nbsp;                    if (messageDetails.isDirectMessage() != message.isDirectMessage()) {</b>
+<b class="nc">&nbsp;                        message.setDirectMessage(messageDetails.isDirectMessage());</b>
+&nbsp;                    }
+<b class="nc">&nbsp;                    if (messageDetails.getRecipient() != null) {</b>
+<b class="nc">&nbsp;                        message.setRecipient(messageDetails.getRecipient());</b>
+&nbsp;                    }
+<b class="nc">&nbsp;                    return ResponseEntity.ok(messageRepo.save(message));</b>
+&nbsp;                })
+<b class="nc">&nbsp;                .orElse(ResponseEntity.notFound().build());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Delete a message&quot;, description = &quot;Deletes a message by its ID.&quot;)
+&nbsp;    @ApiResponses({
+&nbsp;            @ApiResponse(responseCode = &quot;204&quot;, description = &quot;Message deleted successfully&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Message not found&quot;)
+&nbsp;    })
+&nbsp;    @DeleteMapping(&quot;/{id}&quot;)
+&nbsp;    public ResponseEntity&lt;Void&gt; deleteMessage(@Parameter(description = &quot;Message ID&quot;) @PathVariable Long id) {
+<b class="nc">&nbsp;        if (messageRepo.existsById(id)) {</b>
+<b class="nc">&nbsp;            messageRepo.deleteById(id);</b>
+<b class="nc">&nbsp;            return ResponseEntity.noContent().build();</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            return ResponseEntity.notFound().build();</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    // Search Endpoints
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Find unread messages for a recipient&quot;,
+&nbsp;            description = &quot;Returns all unread messages for a specific recipient.&quot;)
+&nbsp;    @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Successfully retrieved unread messages&quot;)
+&nbsp;    @GetMapping(&quot;/search/findByRecipientAndReadFalse&quot;)
+&nbsp;    public List&lt;Message&gt; findByRecipientAndReadFalse(
+&nbsp;            @Parameter(description = &quot;Recipient username&quot;) @RequestParam String recipient) {
+<b class="nc">&nbsp;        return messageRepo.findByRecipientAndReadFalse(recipient);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Mark all messages as read for a user&quot;,
+&nbsp;            description = &quot;Updates all unread messages for a user to read status.&quot;)
+&nbsp;    @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Messages marked as read successfully&quot;)
+&nbsp;    @GetMapping(&quot;/search/markAllAsReadForUser&quot;)
+&nbsp;    public ResponseEntity&lt;Void&gt; markAllAsReadForUser(
+&nbsp;            @Parameter(description = &quot;Username&quot;) @RequestParam String username) {
+<b class="nc">&nbsp;        messageRepo.markAllAsReadForUser(username);</b>
+<b class="nc">&nbsp;        return ResponseEntity.ok().build();</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-05-08 00:21</div>
+</div>
+</body>
+</html>

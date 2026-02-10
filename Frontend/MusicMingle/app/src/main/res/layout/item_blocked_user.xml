@@ -1,0 +1,31 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="16dp"
+    android:layout_marginBottom="12dp"
+    android:background="#F0F0F0">
+
+    <TextView
+        android:id="@+id/blocked_username"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="username"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="@android:color/black" />
+
+    <Button
+        android:id="@+id/unblock_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Unblock"
+        android:background="#CCCCCC"
+        android:textColor="@android:color/black"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp" />
+</LinearLayout>

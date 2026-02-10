@@ -1,0 +1,225 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > EditUserInfoController</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.coms3090.musicmingle.editUser</a>
+</div>
+
+<h1>Coverage Summary for Class: EditUserInfoController (com.coms3090.musicmingle.editUser)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">EditUserInfoController</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    14.3%
+  </span>
+  <span class="absValue">
+    (1/7)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/16)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    2.7%
+  </span>
+  <span class="absValue">
+    (1/37)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.coms3090.musicmingle.editUser;
+&nbsp;
+&nbsp;import com.coms3090.musicmingle.UserInfo;
+&nbsp;import com.coms3090.musicmingle.Signups.UserInfoRepository;
+&nbsp;import com.coms3090.musicmingle.login.LoginRequest;
+&nbsp;import com.coms3090.musicmingle.reviews.Review;
+&nbsp;import com.coms3090.musicmingle.reviews.ReviewRepository;
+&nbsp;import org.springframework.beans.factory.annotation.Autowired;
+&nbsp;import org.springframework.web.bind.annotation.*;
+&nbsp;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Map;
+&nbsp;
+&nbsp;@RestController
+&nbsp;@RequestMapping(&quot;/user&quot;)
+<b class="fc">&nbsp;public class EditUserInfoController {</b>
+&nbsp;
+&nbsp;    @Autowired
+&nbsp;    private UserInfoRepository userInfoRepository;
+&nbsp;
+&nbsp;    @Autowired
+&nbsp;    private ReviewRepository reviewRepository;
+&nbsp;
+&nbsp;    @PostMapping(&quot;/add&quot;)
+&nbsp;    public String addUserInfo(@RequestBody UserInfo userInfo) {
+<b class="nc">&nbsp;        userInfoRepository.save(userInfo);</b>
+<b class="nc">&nbsp;        return &quot;User information saved successfully&quot;;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @GetMapping(&quot;/{username}/findUsername&quot;)
+&nbsp;    public UserInfo getUserInfo(@PathVariable String username) {
+<b class="nc">&nbsp;        return userInfoRepository.findById(username).orElse(null);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @PutMapping(&quot;/{username}&quot;)
+&nbsp;    public String updateUserInfo(@PathVariable String username, @RequestBody UserInfo newUserInfo) {
+<b class="nc">&nbsp;        if (userInfoRepository.existsById(username)) {</b>
+<b class="nc">&nbsp;            userInfoRepository.save(newUserInfo);</b>
+<b class="nc">&nbsp;            return &quot;User information updated successfully&quot;;</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            return &quot;User not found&quot;;</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    @PutMapping(&quot;/{username}/updateUsername&quot;)
+&nbsp;    public String updateUsername(@PathVariable String username, @RequestParam String newUsername) {
+<b class="nc">&nbsp;        UserInfo oldUserInfo = userInfoRepository.findById(username).orElse(null);</b>
+<b class="nc">&nbsp;        if (oldUserInfo != null) {</b>
+&nbsp;            // First, check if the new username already exists
+<b class="nc">&nbsp;            if (userInfoRepository.existsById(newUsername)) {</b>
+<b class="nc">&nbsp;                return &quot;Username already taken&quot;;</b>
+&nbsp;            }
+&nbsp;
+&nbsp;            // Create new user with the updated username
+<b class="nc">&nbsp;            UserInfo newUserInfo = new UserInfo();</b>
+<b class="nc">&nbsp;            newUserInfo.setUsername(newUsername);</b>
+<b class="nc">&nbsp;            newUserInfo.setEmail(oldUserInfo.getEmail());</b>
+<b class="nc">&nbsp;            newUserInfo.setPassword(oldUserInfo.getPassword());</b>
+<b class="nc">&nbsp;            userInfoRepository.save(newUserInfo);</b>
+&nbsp;
+&nbsp;            // Get all reviews associated with the old user
+<b class="nc">&nbsp;            List&lt;Review&gt; userReviews = reviewRepository.findByUserUsername(username);</b>
+<b class="nc">&nbsp;            if (userReviews != null &amp;&amp; !userReviews.isEmpty()) {</b>
+&nbsp;                // Update each review to reference the new user
+<b class="nc">&nbsp;                for (Review review : userReviews) {</b>
+<b class="nc">&nbsp;                    review.setUser(newUserInfo);</b>
+<b class="nc">&nbsp;                    reviewRepository.save(review);</b>
+&nbsp;                }
+&nbsp;            }
+&nbsp;
+&nbsp;            // Now it&#39;s safe to delete the old user
+<b class="nc">&nbsp;            userInfoRepository.delete(oldUserInfo);</b>
+<b class="nc">&nbsp;            return &quot;User username updated successfully&quot;;</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            return &quot;User not found&quot;;</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    @PutMapping(&quot;/{username}/updateEmail&quot;)
+&nbsp;    public String updateUserEmail(@PathVariable String username, @RequestParam String newEmail) {
+<b class="nc">&nbsp;        UserInfo userInfo = userInfoRepository.findById(username).orElse(null);</b>
+<b class="nc">&nbsp;        if (userInfo != null) {</b>
+<b class="nc">&nbsp;            userInfo.setEmail(newEmail);</b>
+<b class="nc">&nbsp;            userInfoRepository.save(userInfo);</b>
+<b class="nc">&nbsp;            return &quot;User email updated successfully&quot;;</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            return &quot;User not found&quot;;</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    @PutMapping(&quot;/{username}/updatePassword&quot;)
+&nbsp;    public String updateUserPassword(@PathVariable String username, @RequestParam String newPassword) {
+<b class="nc">&nbsp;        UserInfo userInfo = userInfoRepository.findById(username).orElse(null);</b>
+<b class="nc">&nbsp;        if (userInfo != null) {</b>
+<b class="nc">&nbsp;            userInfo.setPassword(newPassword);</b>
+<b class="nc">&nbsp;            userInfoRepository.save(userInfo);</b>
+<b class="nc">&nbsp;            return &quot;User password updated successfully&quot;;</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            return &quot;User not found&quot;;</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-04-22 18:26</div>
+</div>
+</body>
+</html>

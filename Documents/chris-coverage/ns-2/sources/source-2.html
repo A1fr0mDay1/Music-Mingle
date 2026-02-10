@@ -1,0 +1,151 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > DeezerAuthService</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.coms3090.musicmingle.DeezerApi</a>
+</div>
+
+<h1>Coverage Summary for Class: DeezerAuthService (com.coms3090.musicmingle.DeezerApi)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">DeezerAuthService</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/5)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.coms3090.musicmingle.DeezerApi;
+&nbsp;
+&nbsp;import com.google.gson.JsonObject;
+&nbsp;import com.google.gson.JsonParser;
+&nbsp;import okhttp3.*;
+&nbsp;import java.io.IOException;
+&nbsp;
+&nbsp;public class DeezerAuthService {
+&nbsp;
+&nbsp;    private static final String APP_ID = &quot;YOUR_DEEZER_APP_ID&quot;; // Replace with your Deezer App ID
+&nbsp;    private static final String APP_SECRET = &quot;YOUR_DEEZER_APP_SECRET&quot;; // Replace with your Deezer App Secret
+&nbsp;
+&nbsp;    private final OkHttpClient httpClient;
+&nbsp;
+<b class="nc">&nbsp;    public DeezerAuthService() {</b>
+<b class="nc">&nbsp;        this.httpClient = new OkHttpClient();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * For basic track search and preview functionality,
+&nbsp;     * Deezer&#39;s public API doesn&#39;t require an access token.
+&nbsp;     * This method is included for API consistency with the Spotify implementation
+&nbsp;     * and for future expansion.
+&nbsp;     */
+&nbsp;    public boolean isAuthRequired() {
+<b class="nc">&nbsp;        return false;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Get application credentials for API calls that might need them
+&nbsp;     */
+&nbsp;    public String getAppCredentials() {
+<b class="nc">&nbsp;        return APP_ID;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Implement OAuth 2.0 flow if you need to access user data
+&nbsp;     * or perform actions on behalf of a user
+&nbsp;     */
+&nbsp;    public String getAccessToken(String code) throws IOException {
+&nbsp;        // This would be implemented if you need user authentication
+&nbsp;        // For most preview functionality, this isn&#39;t required
+&nbsp;
+<b class="nc">&nbsp;        throw new UnsupportedOperationException(</b>
+&nbsp;                &quot;OAuth authentication not implemented - not required for preview functionality&quot;);
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-04-22 18:26</div>
+</div>
+</body>
+</html>

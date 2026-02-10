@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dark_navy_blue">
+
+    <!-- Header -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#1a182b"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/back_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Back"
+            android:textColor="@android:color/white"
+            android:textSize="16sp"
+            android:layout_alignParentStart="true" />
+
+        <TextView
+            android:id="@+id/header_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="MusicMingle"
+            android:textColor="@android:color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_centerInParent="true" />
+    </RelativeLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@android:color/white"
+            android:padding="24dp"
+            android:gravity="center_horizontal">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="24dp">
+
+                <ImageView
+                    android:id="@+id/profile_image"
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:layout_marginEnd="16dp"
+                    android:src="@android:drawable/sym_def_app_icon"
+                    android:background="#E0D9F6"
+                    android:padding="16dp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:id="@+id/profile_username"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="[username]"
+                            android:textSize="20sp"
+                            android:textStyle="bold"
+                            android:textColor="@android:color/black"
+                            android:layout_marginEnd="8dp" />
+
+
+
+                        <Button
+                            android:id="@+id/message_button"
+                            android:layout_width="wrap_content"
+                            android:layout_height="28dp"
+                            android:text="Message"
+                            android:textSize="9.5sp"
+                            android:minHeight="0dp"
+                            android:minWidth="0dp"
+                            android:paddingLeft="8dp"
+                            android:paddingRight="8dp"
+                            android:background="#CCCCCC"
+                            android:textColor="@android:color/black"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/profile_bio"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text='Bio / \"About Me\" section'
+                    android:textColor="@android:color/black"
+                    android:layout_marginTop="4dp" />
+
+<!--                    <TextView-->
+<!--                        android:id="@+id/following_count"-->
+<!--                        android:layout_width="wrap_content"-->
+<!--                        android:layout_height="wrap_content"-->
+<!--                        android:text="Following: 0"-->
+<!--                        android:textColor="@android:color/darker_gray"-->
+<!--                        android:layout_marginTop="4dp" />-->
+
+                    <Button
+                        android:id="@+id/follow_button"
+                        android:layout_width="wrap_content"
+                        android:layout_height="28dp"
+                        android:text="Follow"
+                        android:textSize="10sp"
+                        android:minHeight="0dp"
+                        android:minWidth="0dp"
+                        android:paddingLeft="8dp"
+                        android:paddingRight="8dp"
+                        android:layout_marginTop="4dp"
+                        android:background="#CCCCCC"
+                        android:textColor="@android:color/black"
+                        android:visibility="gone" />
+
+                    <Button
+                        android:id="@+id/report_button"
+                        android:layout_width="wrap_content"
+                        android:layout_height="28dp"
+                        android:text="Report"
+                        android:textSize="10sp"
+                        android:minHeight="0dp"
+                        android:minWidth="0dp"
+                        android:paddingLeft="8dp"
+                        android:paddingRight="8dp"
+                        android:layout_marginTop="4dp"
+                        android:background="#CCCCCC"
+                        android:textColor="@android:color/black" />
+
+
+                    <Button
+                        android:id="@+id/block_button"
+                        android:layout_width="wrap_content"
+                        android:layout_height="28dp"
+                        android:text="Block"
+                        android:textSize="10sp"
+                        android:minHeight="0dp"
+                        android:minWidth="0dp"
+                        android:paddingLeft="8dp"
+                        android:paddingRight="8dp"
+                        android:layout_marginTop="4dp"
+                        android:background="#CCCCCC"
+                        android:textColor="@android:color/black" />
+
+
+
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:weightSum="2">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:background="#DDDDDD"
+                    android:padding="16dp"
+                    android:layout_marginEnd="8dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Your Latest Review:"
+                        android:textStyle="bold"
+                        android:textColor="@android:color/black"
+                        android:layout_marginBottom="8dp" />
+
+                    <TextView
+                        android:id="@+id/review_album"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="[album name/artist]"
+                        android:textColor="@android:color/black" />
+
+                    <TextView
+                        android:id="@+id/review_rating"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="[star rating]"
+                        android:textColor="@android:color/black" />
+
+                    <TextView
+                        android:id="@+id/review_body"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="[review body text]"
+                        android:textColor="@android:color/black" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <Button
+                        android:id="@+id/friends_button"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Friends List"
+                        android:drawableLeft="@android:drawable/ic_menu_myplaces"
+                        android:background="#DDDDDD"
+                        android:textColor="@android:color/black"
+                        android:layout_marginBottom="8dp" />
+
+                    <Button
+                        android:id="@+id/reviews_button"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Your Reviews"
+                        android:drawableLeft="@android:drawable/ic_menu_edit"
+                        android:background="#DDDDDD"
+                        android:textColor="@android:color/black"
+                        android:layout_marginBottom="8dp" />
+
+                    <Button
+                        android:id="@+id/lists_button"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Your Lists"
+                        android:drawableLeft="@android:drawable/ic_menu_agenda"
+                        android:background="#DDDDDD"
+                        android:textColor="@android:color/black"
+                        android:layout_marginBottom="8dp" />
+
+                    <Button
+                        android:id="@+id/settings_button"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="User Settings"
+                        android:drawableLeft="@android:drawable/ic_menu_manage"
+                        android:background="#DDDDDD"
+                        android:textColor="@android:color/black"
+                        android:layout_marginTop="16dp" />
+
+                    <Button
+                        android:id="@+id/mod_panel_button"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Moderation Panel"
+                        android:drawableLeft="@android:drawable/ic_menu_info_details"
+                        android:background="#DDDDDD"
+                        android:textColor="@android:color/black"
+                        android:layout_marginTop="8dp"
+                        android:visibility="gone" />
+
+                    <Button
+                        android:id="@+id/reccomend_button"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Moderation Panel"
+                        android:drawableLeft="@android:drawable/ic_menu_info_details"
+                        android:background="#DDDDDD"
+                        android:textColor="@android:color/black"
+                        android:layout_marginTop="8dp"
+                        android:visibility="gone" />
+
+
+                    <!--                    <Button-->
+<!--                        android:id="@+id/view_all_users_button"-->
+<!--                        android:layout_width="wrap_content"-->
+<!--                        android:layout_height="wrap_content"-->
+<!--                        android:text="TEST - All Users" />-->
+
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

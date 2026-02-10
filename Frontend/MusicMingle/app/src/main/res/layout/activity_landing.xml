@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:gravity="center"
+    android:background="@color/dark_navy_blue">
+
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="100dp"
+        android:src="@drawable/mmlogo_no_border"
+        android:orientation="vertical"
+        android:layout_marginBottom="16dp"/>
+
+    <TextView
+        android:id="@+id/welcome_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Welcome!"
+        android:textColor="@color/white"
+        android:textSize="24sp"
+        android:layout_marginTop="16dp"/>
+
+    <Button
+        android:id="@+id/edit_details_btn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Edit User Details"
+        android:textColor="@color/white"
+        android:background="@color/purple_500"
+        android:layout_marginTop="20dp"/>
+
+    <Button
+        android:id="@+id/loggedin_submitalbum_btn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="Submit an Album"
+        android:textColor="@color/white"
+        android:background="@color/purple_500"
+        android:layout_marginTop="20dp"></Button>
+
+    <Button
+        android:id="@+id/loggedin_viewalbums_btn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="View Albums"
+        android:textColor="@color/white"
+        android:background="@color/purple_500"
+        android:layout_marginTop="20dp"></Button>
+
+    <Button
+        android:id="@+id/edit_back_btn"
+        android:layout_width="150dp"
+        android:layout_height="wrap_content"
+        android:text="Logout"
+        android:textColor="@color/white"
+        android:background="@color/purple_500"
+        android:layout_marginTop="20dp"/>
+</LinearLayout>

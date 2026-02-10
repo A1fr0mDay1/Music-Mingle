@@ -1,0 +1,247 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > FavoriteController</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.coms3090.musicmingle.favorites</a>
+</div>
+
+<h1>Coverage Summary for Class: FavoriteController (com.coms3090.musicmingle.favorites)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">FavoriteController</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    12.5%
+  </span>
+  <span class="absValue">
+    (1/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    6.1%
+  </span>
+  <span class="absValue">
+    (2/33)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.coms3090.musicmingle.favorites;
+&nbsp;
+&nbsp;import com.coms3090.musicmingle.favorites.Favorite;
+&nbsp;import com.coms3090.musicmingle.favorites.FavoriteService;
+&nbsp;import org.springframework.beans.factory.annotation.Autowired;
+&nbsp;import org.springframework.http.HttpStatus;
+&nbsp;import org.springframework.http.ResponseEntity;
+&nbsp;import org.springframework.web.bind.annotation.*;
+&nbsp;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Map;
+&nbsp;import java.util.Optional;
+&nbsp;
+&nbsp;@RestController
+&nbsp;@RequestMapping(&quot;/api/favorites&quot;)
+&nbsp;public class FavoriteController {
+&nbsp;
+&nbsp;    private final FavoriteService favoriteService;
+&nbsp;
+&nbsp;    @Autowired
+<b class="fc">&nbsp;    public FavoriteController(FavoriteService favoriteService) {</b>
+<b class="fc">&nbsp;        this.favoriteService = favoriteService;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Get all favorites for a user
+&nbsp;     */
+&nbsp;    @GetMapping(&quot;/{userId}&quot;)
+&nbsp;    public ResponseEntity&lt;List&lt;Favorite&gt;&gt; getUserFavorites(@PathVariable String userId) {
+<b class="nc">&nbsp;        List&lt;Favorite&gt; favorites = favoriteService.getUserFavorites(userId);</b>
+<b class="nc">&nbsp;        return ResponseEntity.ok(favorites);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Check if a track is in user&#39;s favorites
+&nbsp;     */
+&nbsp;    @GetMapping(&quot;/{userId}/check/{trackId}&quot;)
+&nbsp;    public ResponseEntity&lt;Map&lt;String, Boolean&gt;&gt; checkFavorite(
+&nbsp;            @PathVariable String userId,
+&nbsp;            @PathVariable String trackId) {
+<b class="nc">&nbsp;        boolean isFavorite = favoriteService.isTrackFavorited(userId, trackId);</b>
+<b class="nc">&nbsp;        return ResponseEntity.ok(Map.of(&quot;isFavorite&quot;, isFavorite));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Add a track to favorites
+&nbsp;     */
+&nbsp;    @PostMapping(&quot;/{userId}/add&quot;)
+&nbsp;    public ResponseEntity&lt;?&gt; addToFavorites(
+&nbsp;            @PathVariable String userId,
+&nbsp;            @RequestBody Map&lt;String, String&gt; request) {
+&nbsp;
+<b class="nc">&nbsp;        String trackId = request.get(&quot;trackId&quot;);</b>
+<b class="nc">&nbsp;        if (trackId == null) {</b>
+&nbsp;            return ResponseEntity
+<b class="nc">&nbsp;                    .badRequest()</b>
+<b class="nc">&nbsp;                    .body(Map.of(&quot;error&quot;, &quot;trackId is required&quot;));</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        try {
+<b class="nc">&nbsp;            Favorite favorite = favoriteService.addToFavorites(userId, trackId);</b>
+<b class="nc">&nbsp;            return ResponseEntity.status(HttpStatus.CREATED).body(favorite);</b>
+&nbsp;        } catch (Exception e) {
+<b class="nc">&nbsp;            return ResponseEntity</b>
+<b class="nc">&nbsp;                    .status(HttpStatus.INTERNAL_SERVER_ERROR)</b>
+<b class="nc">&nbsp;                    .body(Map.of(&quot;error&quot;, e.getMessage()));</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Remove a track from favorites
+&nbsp;     */
+&nbsp;    @DeleteMapping(&quot;/{userId}/remove/{trackId}&quot;)
+&nbsp;    public ResponseEntity&lt;?&gt; removeFromFavorites(
+&nbsp;            @PathVariable String userId,
+&nbsp;            @PathVariable String trackId) {
+&nbsp;
+&nbsp;        try {
+<b class="nc">&nbsp;            favoriteService.removeFromFavorites(userId, trackId);</b>
+<b class="nc">&nbsp;            return ResponseEntity.ok(Map.of(&quot;message&quot;, &quot;Favorite removed successfully&quot;));</b>
+&nbsp;        } catch (Exception e) {
+<b class="nc">&nbsp;            return ResponseEntity</b>
+<b class="nc">&nbsp;                    .status(HttpStatus.INTERNAL_SERVER_ERROR)</b>
+<b class="nc">&nbsp;                    .body(Map.of(&quot;error&quot;, e.getMessage()));</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Get a specific favorite
+&nbsp;     */
+&nbsp;    @GetMapping(&quot;/{userId}/track/{trackId}&quot;)
+&nbsp;    public ResponseEntity&lt;?&gt; getFavorite(
+&nbsp;            @PathVariable String userId,
+&nbsp;            @PathVariable String trackId) {
+&nbsp;
+<b class="nc">&nbsp;        Optional&lt;Favorite&gt; favorite = favoriteService.getFavorite(userId, trackId);</b>
+<b class="nc">&nbsp;        return favorite</b>
+<b class="nc">&nbsp;                .map(ResponseEntity::ok)</b>
+<b class="nc">&nbsp;                .orElse(ResponseEntity.notFound().build());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Update a favorite
+&nbsp;     */
+&nbsp;    @PutMapping(&quot;/{id}&quot;)
+&nbsp;    public ResponseEntity&lt;?&gt; updateFavorite(
+&nbsp;            @PathVariable Long id,
+&nbsp;            @RequestBody Favorite updatedFavorite) {
+&nbsp;
+<b class="nc">&nbsp;        Favorite favorite = favoriteService.updateFavorite(id, updatedFavorite);</b>
+<b class="nc">&nbsp;        if (favorite != null) {</b>
+<b class="nc">&nbsp;            return ResponseEntity.ok(favorite);</b>
+&nbsp;        }
+<b class="nc">&nbsp;        return ResponseEntity.notFound().build();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Delete a favorite by ID
+&nbsp;     */
+&nbsp;    @DeleteMapping(&quot;/{id}&quot;)
+&nbsp;    public ResponseEntity&lt;?&gt; deleteFavorite(@PathVariable Long id) {
+&nbsp;        try {
+<b class="nc">&nbsp;            favoriteService.deleteFavorite(id);</b>
+<b class="nc">&nbsp;            return ResponseEntity.ok(Map.of(&quot;message&quot;, &quot;Favorite deleted successfully&quot;));</b>
+&nbsp;        } catch (Exception e) {
+<b class="nc">&nbsp;            return ResponseEntity</b>
+<b class="nc">&nbsp;                    .status(HttpStatus.INTERNAL_SERVER_ERROR)</b>
+<b class="nc">&nbsp;                    .body(Map.of(&quot;error&quot;, e.getMessage()));</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-04-22 18:26</div>
+</div>
+</body>
+</html>

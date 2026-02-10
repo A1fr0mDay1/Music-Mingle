@@ -1,0 +1,378 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > AttributedContainer</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.coms3090.musicmingle.lists</a>
+</div>
+
+<h1>Coverage Summary for Class: AttributedContainer (com.coms3090.musicmingle.lists)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">AttributedContainer</td>
+<td class="coverageStat">
+  <span class="percent">
+    61.9%
+  </span>
+  <span class="absValue">
+    (13/21)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    21.4%
+  </span>
+  <span class="absValue">
+    (6/28)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    36.5%
+  </span>
+  <span class="absValue">
+    (19/52)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">AttributedContainer$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">AttributedContainer$HibernateInstantiator$vDEvm9F3</td>
+  </tr>
+  <tr>
+    <td class="name">AttributedContainer$HibernateProxy$DDJlpgFD</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    63.6%
+  </span>
+  <span class="absValue">
+    (14/22)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    21.4%
+  </span>
+  <span class="absValue">
+    (6/28)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    37.7%
+  </span>
+  <span class="absValue">
+    (20/53)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.coms3090.musicmingle.lists;
+&nbsp;
+&nbsp;import com.coms3090.musicmingle.UserInfo;
+&nbsp;import com.coms3090.musicmingle.albums.AlbumInfo;
+&nbsp;import com.coms3090.musicmingle.albums.trackList.Song;
+&nbsp;import com.coms3090.musicmingle.reviews.Review;
+&nbsp;import com.fasterxml.jackson.annotation.JsonBackReference;
+&nbsp;import com.fasterxml.jackson.annotation.JsonSubTypes;
+&nbsp;import com.fasterxml.jackson.annotation.JsonTypeInfo;
+&nbsp;import jakarta.persistence.*;
+&nbsp;
+&nbsp;
+&nbsp;//@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = &quot;attributionType&quot;)
+&nbsp;//@JsonSubTypes({
+&nbsp;//        @JsonSubTypes.Type(value = AttributedAlbum.class, name = &quot;ALBUM&quot;),
+&nbsp;//        @JsonSubTypes.Type(value = AttributedUser.class, name = &quot;USER&quot;),
+&nbsp;//        @JsonSubTypes.Type(value = AttributedReview.class, name = &quot;REVIEW&quot;),
+&nbsp;//        @JsonSubTypes.Type(value = AttributedSong.class, name = &quot;SONG&quot;),
+&nbsp;//
+&nbsp;//
+&nbsp;//})
+&nbsp;@Entity
+&nbsp;public class AttributedContainer {
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;    @Id
+&nbsp;    @GeneratedValue(strategy = GenerationType.IDENTITY)
+&nbsp;    private Long attributionId;
+&nbsp;
+&nbsp;    @ManyToOne
+&nbsp;    private AlbumInfo albumInfo;
+&nbsp;
+&nbsp;    @ManyToOne
+&nbsp;    private UserInfo userInfo;
+&nbsp;
+&nbsp;    @ManyToOne
+&nbsp;    private Song song;
+&nbsp;
+&nbsp;    @ManyToOne
+&nbsp;    private Review review;
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;    private AttributionType attributionType;
+&nbsp;    private String attribution;
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;    @ManyToOne
+&nbsp;    @JsonBackReference
+&nbsp;    @JoinColumn(name = &quot;list_id&quot;)
+&nbsp;    private UserList master;
+&nbsp;
+<b class="nc">&nbsp;    public AttributedContainer(String attribution){</b>
+&nbsp;        //this.obj = obj;
+<b class="nc">&nbsp;        this.attribution = attribution;</b>
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    //public abstract Object getObj();
+&nbsp;
+<b class="fc">&nbsp;    public AttributedContainer(){</b>
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    public AttributionType getAttributionType() {
+<b class="fc">&nbsp;        return attributionType;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public Long getId(){
+<b class="fc">&nbsp;        return attributionId;</b>
+&nbsp;    }
+<b class="fc">&nbsp;    public String getAttribution(){ return attribution; }</b>
+&nbsp;
+<b class="fc">&nbsp;    public void setAttribution(String attribution){ this.attribution = attribution; }</b>
+&nbsp;
+&nbsp;
+&nbsp;//    public String specify(){
+&nbsp;//        if(specifier == UserInfo.class){
+&nbsp;//            return &quot;UserInfo&quot;;
+&nbsp;//        }
+&nbsp;//        if(specifier == Review.class){
+&nbsp;//            return &quot;Review&quot;;
+&nbsp;//        }
+&nbsp;//        if(specifier == AlbumInfo.class){
+&nbsp;//            return &quot;Album&quot;;
+&nbsp;//        }
+&nbsp;//        if(specifier == Song.class){
+&nbsp;//            return &quot;Song&quot;;
+&nbsp;//        }
+&nbsp;//        return &quot;not spec&#39;d&quot;;
+&nbsp;//    }
+&nbsp;
+&nbsp;    public AttributionType specify(){
+<b class="fc">&nbsp;        return attributionType;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public Review getReview() {
+<b class="nc">&nbsp;        return review;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setReview(Review review) {
+<b class="pc">&nbsp;        if(attributionType == AttributionType.REVIEW)</b>
+<b class="fc">&nbsp;            this.review = review;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public Song getSong() {
+<b class="nc">&nbsp;        return song;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setSong(Song song) {
+<b class="nc">&nbsp;        if(attributionType == AttributionType.SONG)</b>
+<b class="nc">&nbsp;        this.song = song;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public UserInfo getUserInfo() {
+<b class="nc">&nbsp;        return userInfo;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setUserInfo(UserInfo userInfo) {
+<b class="nc">&nbsp;        if(attributionType == AttributionType.USER)</b>
+<b class="nc">&nbsp;        this.userInfo = userInfo;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public AlbumInfo getAlbumInfo() {
+<b class="fc">&nbsp;        return albumInfo;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setAlbumInfo(AlbumInfo albumInfo) {
+<b class="pc">&nbsp;        if(attributionType == AttributionType.ALBUM)</b>
+<b class="fc">&nbsp;        this.albumInfo = albumInfo;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    public void setId(Long id){
+<b class="fc">&nbsp;        this.attributionId = id;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public boolean equals(AttributedContainer o){
+<b class="pc">&nbsp;        if(specify().equals(o.specify())){</b>
+<b class="pc">&nbsp;            if(this.attribution.equals(o.getAttribution())){</b>
+<b class="pc">&nbsp;                switch(this.attributionType){</b>
+&nbsp;                    case REVIEW:
+<b class="nc">&nbsp;                        if(this.review.getId() == o.getReview().getId()){</b>
+&nbsp;                            //System.out.println(&quot;[DEBUG] review ID match - true&quot;);
+<b class="nc">&nbsp;                            return true;</b>
+&nbsp;                        }
+&nbsp;                        //System.out.println(&quot;[DEBUG] review ID mismatch - false&quot;);
+<b class="nc">&nbsp;                        return false;</b>
+&nbsp;                    case USER:
+<b class="nc">&nbsp;                        if(this.userInfo.getUsername().equals(o.getUserInfo().getUsername())){</b>
+&nbsp;                            //System.out.println(&quot;[DEBUG] username match - true&quot;);
+<b class="nc">&nbsp;                            return true;</b>
+&nbsp;                        }
+&nbsp;                        //System.out.println(&quot;[DEBUG] username mismatch - false&quot;);
+<b class="nc">&nbsp;                        return false;</b>
+&nbsp;                    case SONG:
+<b class="nc">&nbsp;                        if(this.song.getId() == o.getSong().getId()){</b>
+&nbsp;                            //System.out.println(&quot;[DEBUG] song ID match - true&quot;);
+<b class="nc">&nbsp;                            return true;</b>
+&nbsp;                        }
+&nbsp;                        //System.out.println(&quot;[DEBUG] song ID mismatch - false&quot;);
+<b class="nc">&nbsp;                        return false;</b>
+&nbsp;                    case ALBUM:
+<b class="pc">&nbsp;                        if(this.albumInfo.getId() == o.getAlbumInfo().getId()){</b>
+&nbsp;                            //System.out.println(&quot;[DEBUG] album ID match - true&quot;);
+<b class="fc">&nbsp;                            return true;</b>
+&nbsp;                        }
+&nbsp;                        //System.out.println(&quot;[DEBUG] album ID mismatch - false&quot;);
+<b class="nc">&nbsp;                        return false;</b>
+&nbsp;                }
+&nbsp;            }
+&nbsp;            //System.out.println(&quot;[DEBUG] attribution mismatch - false&quot;);
+<b class="nc">&nbsp;            return false;</b>
+&nbsp;        }
+&nbsp;        //System.out.println(&quot;[DEBUG] enum mismatch - false&quot;);
+<b class="nc">&nbsp;        return false;</b>
+&nbsp;//        return (specify().equals(o.specify()) &amp;&amp; this.attribution.equals(o.getAttribution()) &amp;&amp; (
+&nbsp;//                (specify() == AttributionType.ALBUM &amp;&amp; this.albumInfo.equals(o.getAlbumInfo())) ||
+&nbsp;//                        (specify() == AttributionType.USER &amp;&amp; this.userInfo.equals(o.getUserInfo())) ||
+&nbsp;//                        (specify() == AttributionType.REVIEW &amp;&amp; this.review.equals(o.getReview())) ||
+&nbsp;//                        (specify() == AttributionType.SONG &amp;&amp; this.song.equals(o.getSong()))));
+&nbsp;    }
+&nbsp;
+&nbsp;    public void replaceWith(AttributedContainer attributedContainer){
+<b class="nc">&nbsp;        this.attribution = attributedContainer.getAttribution();</b>
+<b class="nc">&nbsp;        this.attributionType = attributedContainer.getAttributionType();</b>
+<b class="nc">&nbsp;        this.albumInfo = null;</b>
+<b class="nc">&nbsp;        this.review = null;</b>
+<b class="nc">&nbsp;        this.userInfo = null;</b>
+<b class="nc">&nbsp;        this.song = null;</b>
+<b class="nc">&nbsp;        switch(attributionType){</b>
+&nbsp;            case ALBUM:
+<b class="nc">&nbsp;                this.albumInfo = attributedContainer.getAlbumInfo();</b>
+&nbsp;                break;
+&nbsp;            case REVIEW:
+<b class="nc">&nbsp;                this.review = attributedContainer.getReview();</b>
+&nbsp;                break;
+&nbsp;            case USER:
+<b class="nc">&nbsp;                this.userInfo = attributedContainer.getUserInfo();</b>
+&nbsp;                break;
+&nbsp;            case SONG:
+<b class="nc">&nbsp;                this.song = attributedContainer.getSong();</b>
+&nbsp;        }
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    public UserList getMaster() {
+<b class="nc">&nbsp;        return master;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setMaster(UserList master) {
+<b class="fc">&nbsp;        this.master = master;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setAttributionType(AttributionType attributionType) {
+<b class="fc">&nbsp;        this.attributionType = attributionType;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-05-08 00:21</div>
+</div>
+</body>
+</html>

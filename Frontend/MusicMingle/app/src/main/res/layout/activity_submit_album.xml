@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:gravity="center"
+    android:background="@color/dark_navy_blue">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Submit an Album"
+        android:textSize="24sp"
+        android:textColor="@color/white"
+        android:layout_marginBottom="20dp"/>
+
+    <EditText
+        android:id="@+id/album_title_input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Album Title"
+        android:background="#525050"
+        android:textColor="@color/white"
+        android:textColorHint="#949494"/>
+
+    <EditText
+        android:id="@+id/album_artist_input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Artist"
+        android:background="#525050"
+        android:textColor="@color/white"
+        android:textColorHint="#949494"
+        android:layout_marginTop="12dp"/>
+
+    <EditText
+        android:id="@+id/album_year_input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Release Year"
+        android:background="#525050"
+        android:textColor="@color/white"
+        android:textColorHint="#949494"
+        android:inputType="number"
+        android:layout_marginTop="12dp"/>
+
+    <EditText
+        android:id="@+id/album_genre_input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Genre"
+        android:background="#525050"
+        android:textColor="@color/white"
+        android:textColorHint="#949494"
+        android:layout_marginTop="12dp"/>
+
+    <Button
+        android:id="@+id/submit_album_btn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Submit"
+        android:textColor="@color/white"
+        android:background="@color/purple_500"
+        android:layout_marginTop="20dp"/>
+
+    <Button
+        android:id="@+id/back_btn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Back"
+        android:textColor="@color/white"
+        android:background="@color/purple_500"
+        android:layout_marginTop="12dp"/>
+</LinearLayout>

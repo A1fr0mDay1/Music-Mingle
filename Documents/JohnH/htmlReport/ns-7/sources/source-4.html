@@ -1,0 +1,227 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > UserProfileController</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.coms3090.musicmingle.editUser</a>
+</div>
+
+<h1>Coverage Summary for Class: UserProfileController (com.coms3090.musicmingle.editUser)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">UserProfileController</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    16.7%
+  </span>
+  <span class="absValue">
+    (1/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/16)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    2.7%
+  </span>
+  <span class="absValue">
+    (1/37)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.coms3090.musicmingle.editUser;
+&nbsp;
+&nbsp;import com.coms3090.musicmingle.Signups.UserInfoRepository;
+&nbsp;import com.coms3090.musicmingle.UserInfo;
+&nbsp;import com.coms3090.musicmingle.reviews.Review;
+&nbsp;import com.coms3090.musicmingle.reviews.ReviewRepository;
+&nbsp;import com.coms3090.musicmingle.reviews.ReviewResponse;
+&nbsp;import org.springframework.beans.factory.annotation.Autowired;
+&nbsp;import org.springframework.web.bind.annotation.*;
+&nbsp;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.HashSet;
+&nbsp;
+&nbsp;@RestController
+<b class="fc">&nbsp;public class UserProfileController {</b>
+&nbsp;    @Autowired
+&nbsp;    UserInfoRepository userInfoRepository;
+&nbsp;
+&nbsp;//    @Autowired
+&nbsp;//    FollowTransactionRepository followTransactionRepository;
+&nbsp;
+&nbsp;    @Autowired
+&nbsp;    ReviewRepository reviewRepository;
+&nbsp;
+&nbsp;    @PostMapping(&quot;/follow&quot;)
+&nbsp;    public String followUser(@RequestParam String username, @RequestParam String toFollow){
+&nbsp;
+<b class="nc">&nbsp;        if(userInfoRepository.existsByUsername(username)){</b>
+&nbsp;//            if(userInfoRepository.findByUsername(username).getSelf() == null){
+&nbsp;//                userInfoRepository.findByUsername(username).instantiateSelf();
+&nbsp;//            }
+&nbsp;//            if(userInfoRepository.findByUsername(username).getFollowing() == null){
+&nbsp;//                userInfoRepository.findByUsername(username).setFollowing(new HashSet&lt;&gt;());
+&nbsp;//            }
+<b class="nc">&nbsp;            if(userInfoRepository.existsByUsername(toFollow)){</b>
+&nbsp;//                FollowTransaction ft = new FollowTransaction(userInfoRepository.findByUsername(username), userInfoRepository.findByUsername(toFollow));
+&nbsp;//                if(followTransactionRepository.findByFollowerAndFollowing(userInfoRepository.findByUsername(username), userInfoRepository.findByUsername(toFollow)) == null){
+&nbsp;//                    followTransactionRepository.save(ft);
+&nbsp;//                    //user.getFollowers().add();
+&nbsp;//                }
+&nbsp;                //userInfoRepository.findByUsername(username).follow(userInfoRepository.findByUsername(toFollow));
+<b class="nc">&nbsp;                UserInfo follower = userInfoRepository.findByUsername(username);</b>
+<b class="nc">&nbsp;                UserInfo following = userInfoRepository.findByUsername(toFollow);</b>
+<b class="nc">&nbsp;                follower.getFollowing().add(following);</b>
+<b class="nc">&nbsp;                following.getFollowers().add(follower);</b>
+<b class="nc">&nbsp;                userInfoRepository.save(follower);</b>
+<b class="nc">&nbsp;                userInfoRepository.save(following);</b>
+<b class="nc">&nbsp;                return &quot;User &quot; + toFollow + &quot; followed&quot;;</b>
+&nbsp;            }
+&nbsp;            else
+<b class="nc">&nbsp;                return &quot;Error: user &quot; + toFollow + &quot; does not exist&quot;;</b>
+&nbsp;
+&nbsp;        }
+&nbsp;        else
+<b class="nc">&nbsp;            return &quot;Error: user &quot; + username + &quot; does not exist&quot;;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @DeleteMapping(&quot;/follow&quot;)
+&nbsp;    public String unfollowUser(@RequestParam String username, @RequestParam String toFollow){
+<b class="nc">&nbsp;        if(userInfoRepository.existsByUsername(username)){</b>
+&nbsp;
+<b class="nc">&nbsp;            if(userInfoRepository.existsByUsername(toFollow)){</b>
+<b class="nc">&nbsp;                UserInfo follower = userInfoRepository.findByUsername(username);</b>
+<b class="nc">&nbsp;                UserInfo following = userInfoRepository.findByUsername(toFollow);</b>
+<b class="nc">&nbsp;                follower.getFollowing().remove(following);</b>
+<b class="nc">&nbsp;                following.getFollowers().remove(follower);</b>
+<b class="nc">&nbsp;                userInfoRepository.save(follower);</b>
+<b class="nc">&nbsp;                userInfoRepository.save(following);</b>
+<b class="nc">&nbsp;                return &quot;User &quot; + toFollow + &quot; unfollowed&quot;;</b>
+&nbsp;            }
+&nbsp;            else
+<b class="nc">&nbsp;                return &quot;Error: user &quot; + toFollow + &quot; does not exist&quot;;</b>
+&nbsp;
+&nbsp;        }
+&nbsp;        else
+<b class="nc">&nbsp;            return &quot;Error: user &quot; + username + &quot; does not exist&quot;;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @PutMapping(&quot;/users/{username}/bio&quot;)
+&nbsp;    public String updateUserBio(@PathVariable String username, @RequestBody SingleStringRequest newBio){
+<b class="nc">&nbsp;        if(userInfoRepository.existsByUsername(username)){</b>
+&nbsp;
+<b class="nc">&nbsp;            UserInfo updatedUser = userInfoRepository.findByUsername(username);</b>
+<b class="nc">&nbsp;            updatedUser.setBio(newBio.getRequest());</b>
+<b class="nc">&nbsp;            userInfoRepository.save(updatedUser);</b>
+<b class="nc">&nbsp;            return &quot;Bio updated to &quot; + userInfoRepository.findByUsername(username).getBio();</b>
+&nbsp;        }
+&nbsp;        else{
+<b class="nc">&nbsp;            return &quot;Error: user not found&quot;;</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    @GetMapping(&quot;/users/{username}&quot;)
+&nbsp;    public UserInfo getUserByUsername(@PathVariable String username){
+<b class="nc">&nbsp;        if(userInfoRepository.existsByUsername(username)){</b>
+<b class="nc">&nbsp;            return userInfoRepository.findByUsername(username);</b>
+&nbsp;        }
+<b class="nc">&nbsp;        else return new UserInfo();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @GetMapping(&quot;/users/{username}/mostrecent&quot;)
+&nbsp;    public Review getMostRecentReview(@PathVariable String username){
+<b class="nc">&nbsp;        if(userInfoRepository.existsByUsername(username)){</b>
+<b class="nc">&nbsp;            if(reviewRepository.existsByReviewId(userInfoRepository.findByUsername(username).getRecentReview())){</b>
+<b class="nc">&nbsp;                return reviewRepository.findByReviewId(userInfoRepository.findByUsername(username).getRecentReview());</b>
+&nbsp;            }
+<b class="nc">&nbsp;            else return new Review();</b>
+&nbsp;        }
+<b class="nc">&nbsp;        else return new Review();</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-04-21 00:04</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Edit Album"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="10dp"/>
+
+    <EditText
+        android:id="@+id/edit_album_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Album Title"/>
+
+    <EditText
+        android:id="@+id/edit_album_artist"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Artist Name"/>
+
+    <EditText
+        android:id="@+id/edit_album_year"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Release Year"
+        android:inputType="number"/>
+
+    <EditText
+        android:id="@+id/edit_album_genre"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Genre"/>
+
+</LinearLayout>

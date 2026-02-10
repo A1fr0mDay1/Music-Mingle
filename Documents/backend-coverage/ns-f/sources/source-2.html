@@ -1,0 +1,381 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ReviewController</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.coms3090.musicmingle.reviews</a>
+</div>
+
+<h1>Coverage Summary for Class: ReviewController (com.coms3090.musicmingle.reviews)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ReviewController</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (12/12)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    64%
+  </span>
+  <span class="absValue">
+    (32/50)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    79.3%
+  </span>
+  <span class="absValue">
+    (92/116)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.coms3090.musicmingle.reviews;
+&nbsp;
+&nbsp;import com.coms3090.musicmingle.UserInfo;
+&nbsp;import com.coms3090.musicmingle.albums.AlbumInfo;
+&nbsp;import io.swagger.v3.oas.annotations.Operation;
+&nbsp;import io.swagger.v3.oas.annotations.Parameter;
+&nbsp;import io.swagger.v3.oas.annotations.responses.ApiResponse;
+&nbsp;import io.swagger.v3.oas.annotations.responses.ApiResponses;
+&nbsp;import org.springframework.beans.factory.annotation.Autowired;
+&nbsp;import org.springframework.http.ResponseEntity;
+&nbsp;import org.springframework.web.bind.annotation.*;
+&nbsp;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;@RestController
+<b class="fc">&nbsp;public class ReviewController {</b>
+&nbsp;
+&nbsp;    @Autowired
+&nbsp;    com.coms3090.musicmingle.reviews.ReviewRepository reviewRepository;
+&nbsp;    @Autowired
+&nbsp;    com.coms3090.musicmingle.albums.AlbumRepository albumRepository;
+&nbsp;    @Autowired
+&nbsp;    com.coms3090.musicmingle.Signups.UserInfoRepository userInfoRepository;
+&nbsp;
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Add a review sans Album object&quot;, description = &quot;Adds a new review from a user to the review database. This method does not use an Album object in its request.&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Successfully added review&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;500&quot;, description = &quot;Internal server error&quot;)
+&nbsp;    })
+&nbsp;    @PostMapping(&quot;/reviews&quot;)
+&nbsp;    public ReviewResponse addReview(@Parameter(description = &quot;Review, not using an album object&quot;) @RequestBody ReviewRequest reviewBody){
+<b class="fc">&nbsp;        ReviewResponse response = new ReviewResponse();</b>
+<b class="fc">&nbsp;        response.setReview(null);</b>
+<b class="pc">&nbsp;        if(reviewBody == null){</b>
+<b class="nc">&nbsp;            response.setMessage(&quot;Error: review not provided&quot;);</b>
+<b class="nc">&nbsp;            response.setStatus(&quot;failure&quot;);</b>
+<b class="nc">&nbsp;            return response;</b>
+&nbsp;        }
+<b class="pc">&nbsp;        if(albumRepository.findByTitleAndArtistAndReleaseYear(reviewBody.getAlbumTitle(), reviewBody.getAlbumArtist(), reviewBody.getAlbumYear()).stream().findFirst().orElse(null) == null){</b>
+<b class="nc">&nbsp;            response.setMessage(&quot;Error: album does not exist&quot;);</b>
+<b class="nc">&nbsp;            response.setStatus(&quot;failure&quot;);</b>
+<b class="nc">&nbsp;            return response;</b>
+&nbsp;        }
+<b class="pc">&nbsp;        if(!userInfoRepository.existsByUsername(reviewBody.getUsername())){</b>
+<b class="nc">&nbsp;            response.setMessage(&quot;Error: user does not exist&quot;);</b>
+<b class="nc">&nbsp;            response.setStatus(&quot;failure&quot;);</b>
+<b class="nc">&nbsp;            return response;</b>
+&nbsp;        }
+<b class="fc">&nbsp;        Review review = new Review();</b>
+<b class="fc">&nbsp;        review.setUser(userInfoRepository.findByUsername(reviewBody.getUsername()));</b>
+<b class="fc">&nbsp;        review.setAlbum(albumRepository.findByTitleAndArtistAndReleaseYear(reviewBody.getAlbumTitle(), reviewBody.getAlbumArtist(), reviewBody.getAlbumYear()).stream().findFirst().orElse(null));</b>
+<b class="fc">&nbsp;        review.setRating(reviewBody.getRating());</b>
+<b class="fc">&nbsp;        review.setReview(reviewBody.getReview());</b>
+<b class="fc">&nbsp;        reviewRepository.save(review);</b>
+<b class="fc">&nbsp;        UserInfo updatedUser = userInfoRepository.findByUsername(review.getUsername());</b>
+<b class="fc">&nbsp;        updatedUser.setRecentReview(reviewRepository.findByUserUsernameAndAlbum(updatedUser.getUsername(), review.getAlbum()).getId());</b>
+<b class="fc">&nbsp;        userInfoRepository.save(updatedUser);</b>
+<b class="fc">&nbsp;        response.setMessage(&quot;Review by &quot; + review.getUsername() + &quot; created with id &quot; + review.getId());</b>
+<b class="fc">&nbsp;        response.setStatus(&quot;success&quot;);</b>
+<b class="fc">&nbsp;        response.setReview(reviewRepository.findByUserUsernameAndAlbum(reviewBody.getUsername(), albumRepository.findByTitleAndArtistAndReleaseYear(reviewBody.getAlbumTitle(), reviewBody.getAlbumArtist(), reviewBody.getAlbumYear()).stream().findFirst().orElse(null)));</b>
+<b class="fc">&nbsp;        return response;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Add a review with Album object&quot;, description = &quot;Adds a new review from a user to the review database. This method does use an Album object in its request.&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Successfully added review&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;500&quot;, description = &quot;Internal server error&quot;)
+&nbsp;    })
+&nbsp;    @PostMapping(&quot;/reviews/object&quot;)
+&nbsp;    public ReviewResponse addReviewWithObject(@Parameter(description = &quot;Review, using an album object&quot;) @RequestBody ReviewRequestWithObjects reviewBody){
+<b class="fc">&nbsp;        ReviewResponse response = new ReviewResponse();</b>
+<b class="fc">&nbsp;        response.setReview(null);</b>
+<b class="pc">&nbsp;        if(reviewBody == null){</b>
+<b class="nc">&nbsp;            response.setMessage(&quot;Error: review not provided&quot;);</b>
+<b class="nc">&nbsp;            response.setStatus(&quot;failure&quot;);</b>
+<b class="nc">&nbsp;            return response;</b>
+&nbsp;        }
+<b class="pc">&nbsp;        if(!albumRepository.existsById(reviewBody.getAlbum().getId())){</b>
+<b class="nc">&nbsp;            response.setMessage(&quot;Error: album does not exist&quot;);</b>
+<b class="nc">&nbsp;            response.setStatus(&quot;failure&quot;);</b>
+<b class="nc">&nbsp;            return response;</b>
+&nbsp;        }
+<b class="pc">&nbsp;        if(!userInfoRepository.existsByUsername(reviewBody.getUsername())){</b>
+<b class="nc">&nbsp;            response.setMessage(&quot;Error: user does not exist&quot;);</b>
+<b class="nc">&nbsp;            response.setStatus(&quot;failure&quot;);</b>
+<b class="nc">&nbsp;            return response;</b>
+&nbsp;        }
+<b class="pc">&nbsp;        if(reviewRepository.existsByUserUsernameAndAlbumId(reviewBody.getUsername(), reviewBody.getAlbum().getId())){</b>
+<b class="nc">&nbsp;            response.setMessage(&quot;Error: user &quot; + reviewBody.getUsername() + &quot; already has review for &quot; + reviewBody.getAlbum().getTitle());</b>
+<b class="nc">&nbsp;            response.setStatus(&quot;failure&quot;);</b>
+<b class="nc">&nbsp;            return response;</b>
+&nbsp;        }
+<b class="fc">&nbsp;        Review review = new Review();</b>
+<b class="fc">&nbsp;        review.setUser(userInfoRepository.findByUsername(reviewBody.getUsername()));</b>
+<b class="fc">&nbsp;        review.setAlbum(reviewBody.getAlbum());</b>
+<b class="fc">&nbsp;        review.setRating(reviewBody.getRating());</b>
+<b class="fc">&nbsp;        review.setReview(reviewBody.getReview());</b>
+&nbsp;        //review.getAlbum().setTrackList(albumRepository.findById(review.getAlbum().getId()).get().getTrackList());
+<b class="fc">&nbsp;        reviewRepository.save(review);</b>
+<b class="fc">&nbsp;        UserInfo updatedUser = userInfoRepository.findByUsername(review.getUsername());</b>
+<b class="fc">&nbsp;        updatedUser.setRecentReview(reviewRepository.findByUserUsernameAndAlbum(updatedUser.getUsername(), review.getAlbum()).getId());</b>
+<b class="fc">&nbsp;        userInfoRepository.save(updatedUser);</b>
+&nbsp;        //userInfoRepository.findByUsername(review.getUsername()).setRecentReview(reviewRepository.findByUserUsernameAndAlbum(review.getUsername(), review.getAlbum()).getId());
+<b class="fc">&nbsp;        response.setMessage(&quot;Review by &quot; + review.getUsername() + &quot; created with id &quot; + review.getId());</b>
+<b class="fc">&nbsp;        response.setStatus(&quot;success&quot;);</b>
+<b class="fc">&nbsp;        response.setReview(reviewRepository.findByUserUsernameAndAlbum(reviewBody.getUsername(), reviewBody.getAlbum()));</b>
+<b class="fc">&nbsp;        return response;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Grab a review via ID&quot;, description = &quot;Queries the review database with the given ID and returns the resulting review.&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Successfully found review&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;500&quot;, description = &quot;Internal server error&quot;)
+&nbsp;    })
+&nbsp;    @GetMapping(&quot;/reviews/{id}&quot;)
+&nbsp;    public Review getReviewById(@Parameter(description = &quot;Review ID&quot;) @PathVariable Long id){
+<b class="pc">&nbsp;        if(reviewRepository.existsByReviewId(id)){</b>
+<b class="fc">&nbsp;            return reviewRepository.findByReviewId(id);</b>
+&nbsp;        }
+<b class="nc">&nbsp;        else return null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Grab an album&#39;s reviews&quot;, description = &quot;Queries the review database for reviews associated with the given album and returns a List of the result. This method does this with an Album object in the request.&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Successfully found reviews&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;500&quot;, description = &quot;Internal server error&quot;)
+&nbsp;    })
+&nbsp;    @GetMapping(&quot;/reviews&quot;)
+&nbsp;    public List&lt;Review&gt; getReviewByAlbumJSON(@Parameter(description = &quot;Album object&quot;) @RequestBody AlbumInfo album){
+<b class="fc">&nbsp;        if(reviewRepository.existsByAlbumId(album.getId())){</b>
+<b class="fc">&nbsp;            return reviewRepository.findByAlbumId(album.getId());</b>
+&nbsp;        }
+<b class="fc">&nbsp;        else return null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Grab all of a user&#39;s reviews&quot;, description = &quot;Queries the review database with the given user and returns the resulting reviews in a List.&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Successfully found review&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;500&quot;, description = &quot;Internal server error&quot;)
+&nbsp;    })
+&nbsp;    @GetMapping(&quot;/user/{username}/reviews&quot;)
+&nbsp;    public List&lt;Review&gt; getReviewsByUser(@Parameter(description = &quot;Username&quot;) @PathVariable String username){
+<b class="fc">&nbsp;        return reviewRepository.findByUserUsername(username);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Grab an album&#39;s reviews&quot;, description = &quot;Queries the review database for reviews associated with the given album and returns a List of the result. This method does this with an album&#39;s ID in the request.&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Successfully found reviews&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;500&quot;, description = &quot;Internal server error&quot;)
+&nbsp;    })
+&nbsp;    @GetMapping(&quot;/albums/{id}/reviews&quot;)
+&nbsp;    public List&lt;Review&gt; getReviewsByAlbum(@Parameter(description = &quot;Album ID&quot;) @PathVariable Long id){
+<b class="fc">&nbsp;        return reviewRepository.findByAlbumId(id);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Edit a review&quot;, description = &quot;Changes the review specified by ID with the contents in the review request.&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Successfully edited the review&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;500&quot;, description = &quot;Internal server error&quot;)
+&nbsp;    })
+&nbsp;    @PutMapping(&quot;/reviews/{id}&quot;)
+&nbsp;    public ReviewResponse updateReview(@Parameter(description = &quot;Review ID&quot;) @PathVariable Long id, @Parameter(description = &quot;New review, using Album object&quot;) @RequestBody ReviewRequestWithObjects review){
+<b class="fc">&nbsp;        ReviewResponse response = new ReviewResponse();</b>
+<b class="fc">&nbsp;        response.setReview(null);</b>
+<b class="fc">&nbsp;        if(!reviewRepository.existsByReviewId(id)){</b>
+<b class="fc">&nbsp;            response.setMessage(&quot;Error: review does not exist&quot;);</b>
+<b class="fc">&nbsp;            response.setStatus(&quot;failure&quot;);</b>
+<b class="fc">&nbsp;            return response;</b>
+&nbsp;        }
+<b class="fc">&nbsp;        Review updatedReview = new Review();</b>
+&nbsp;        //so technically the code in here is all bad practice BUT we did check if the review existed above so it&#39;s probably chill
+<b class="pc">&nbsp;        if(review.getUsername() != null &amp;&amp; userInfoRepository.existsByUsername(review.getUsername())) {</b>
+<b class="pc">&nbsp;            updatedReview.setUser(userInfoRepository.existsByUsername(review.getUsername()) ? userInfoRepository.findByUsername(review.getUsername()) : userInfoRepository.findByUsername(reviewRepository.findByReviewId(id).getUsername()));</b>
+<b class="pc">&nbsp;            updatedReview.setReview(review.getReview() != null ? review.getReview() : reviewRepository.findByReviewId(id).getReview());</b>
+<b class="pc">&nbsp;            updatedReview.setRating(review.getRating() != null ? review.getRating() : reviewRepository.findByReviewId(id).getRating());</b>
+<b class="fc">&nbsp;            updatedReview.setAlbum(reviewRepository.findByReviewId(id).getAlbum());</b>
+<b class="fc">&nbsp;            updatedReview.setId(id);</b>
+<b class="fc">&nbsp;            reviewRepository.save(updatedReview);</b>
+<b class="fc">&nbsp;            response.setStatus(&quot;success&quot;);</b>
+<b class="fc">&nbsp;            response.setMessage(&quot;Review &quot; + id + &quot; edited&quot;);</b>
+<b class="fc">&nbsp;            response.setReview(reviewRepository.findByReviewId(id));</b>
+&nbsp;        }
+&nbsp;        else {
+<b class="fc">&nbsp;            response.setMessage(&quot;Error: user does not exist&quot;);</b>
+<b class="fc">&nbsp;            response.setStatus(&quot;failure&quot;);</b>
+<b class="fc">&nbsp;            return response;</b>
+&nbsp;        }
+<b class="fc">&nbsp;        return response;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Delete a review by review ID&quot;, description = &quot;Checks if the review exists and deletes it if it does.&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Successfully deleted review&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;500&quot;, description = &quot;Internal server error&quot;)
+&nbsp;    })
+&nbsp;    @DeleteMapping(&quot;/reviews/delete&quot;)
+&nbsp;    public void deleteReview(@Parameter(description = &quot;Review ID&quot;) @RequestParam Long id){
+<b class="fc">&nbsp;        if(reviewRepository.existsById(id)){</b>
+<b class="fc">&nbsp;            reviewRepository.deleteById(id);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Delete a review by username and album ID&quot;, description = &quot;Checks if the review exists and deletes it if it does. It performs this query using a username and album ID.&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Successfully deleted review&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;500&quot;, description = &quot;Internal server error&quot;)
+&nbsp;    })
+&nbsp;    @DeleteMapping(&quot;/users/{username}/reviews/delete&quot;)
+&nbsp;    public void deleteReviewParam(@Parameter(description = &quot;Username&quot;) @PathVariable String username, @Parameter(description = &quot;Album ID&quot;) @RequestParam Long id){
+<b class="fc">&nbsp;        if(reviewRepository.existsByUserUsernameAndAlbumId(username, id)){</b>
+<b class="fc">&nbsp;            reviewRepository.deleteByUserUsernameAndAlbumId(username, id);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Like a review&quot;, description = &quot;Adds a review to a user&#39;s liked reviews list if it is not liked already.&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Request went through, but no guarantee of a successful like&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;500&quot;, description = &quot;Internal server error&quot;)
+&nbsp;    })
+&nbsp;    @PostMapping(&quot;/users/{username}/reviews/like&quot;)
+&nbsp;    public String likeReview(@Parameter(description = &quot;Username&quot;) @PathVariable String username, @Parameter(description = &quot;Review&quot;) @RequestBody Review review){
+<b class="pc">&nbsp;        if(userInfoRepository.existsByUsername(username) &amp;&amp; reviewRepository.existsById(review.getId())){</b>
+<b class="fc">&nbsp;            UserInfo ui = userInfoRepository.findByUsername(username);</b>
+<b class="pc">&nbsp;            ui.setLikedReviews(ui.getLikedReviews() == null ? new ArrayList&lt;Long&gt;() : ui.getLikedReviews());</b>
+<b class="fc">&nbsp;            if(!ui.getLikedReviews().contains(review.getId())){</b>
+<b class="fc">&nbsp;                ui.getLikedReviews().add(review.getId());</b>
+<b class="fc">&nbsp;                userInfoRepository.save(ui);</b>
+<b class="fc">&nbsp;                Review temp = reviewRepository.findByReviewId(review.getId());</b>
+<b class="fc">&nbsp;                temp.incrementLikeCount();</b>
+<b class="fc">&nbsp;                reviewRepository.save(temp);</b>
+<b class="fc">&nbsp;                return &quot;Review &quot; + review.getId() + &quot; liked&quot;;</b>
+&nbsp;            }
+<b class="fc">&nbsp;            return &quot;Error: user already liked review&quot;;</b>
+&nbsp;        }
+<b class="nc">&nbsp;        return &quot;Error: user or review not found&quot;;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Unlike a review&quot;, description = &quot;Removes a review to a user&#39;s liked reviews list if it is liked already.&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Request went through, but no guarantee of a successful unlike&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;500&quot;, description = &quot;Internal server error&quot;)
+&nbsp;    })
+&nbsp;    @DeleteMapping(&quot;/users/{username}/reviews/like&quot;)
+&nbsp;    public String unlikeReview(@Parameter(description = &quot;Username&quot;) @PathVariable String username, @Parameter(description = &quot;Review&quot;) @RequestBody Review review){
+<b class="pc">&nbsp;        if(userInfoRepository.existsByUsername(username) &amp;&amp; reviewRepository.existsById(review.getId())){</b>
+<b class="fc">&nbsp;            UserInfo ui = userInfoRepository.findByUsername(username);</b>
+<b class="pc">&nbsp;            ui.setLikedReviews(ui.getLikedReviews() == null ? new ArrayList&lt;Long&gt;() : ui.getLikedReviews());</b>
+<b class="fc">&nbsp;            if(ui.getLikedReviews().contains(review.getId())){</b>
+<b class="fc">&nbsp;                ui.getLikedReviews().remove(review.getId());</b>
+<b class="fc">&nbsp;                userInfoRepository.save(ui);</b>
+<b class="fc">&nbsp;                Review temp = reviewRepository.findByReviewId(review.getId());</b>
+<b class="fc">&nbsp;                temp.decrementLikeCount();</b>
+<b class="fc">&nbsp;                reviewRepository.save(temp);</b>
+<b class="fc">&nbsp;                return &quot;Review &quot; + review.getId() + &quot; unliked&quot;;</b>
+&nbsp;            }
+<b class="fc">&nbsp;            return &quot;Error: user has not liked review&quot;;</b>
+&nbsp;        }
+<b class="nc">&nbsp;        return &quot;Error: user or review not found&quot;;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-05-08 00:21</div>
+</div>
+</body>
+</html>

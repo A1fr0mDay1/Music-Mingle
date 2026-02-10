@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorOnBackground"
+    android:orientation="vertical"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/main_msg_txt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="100dp"
+        android:layout_marginBottom="50dp"
+        android:fontFamily="@font/dm_serif_text"
+        android:text="MusicMingle"
+        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        android:textColor="#016064"
+        android:textSize="50dp"
+        android:textStyle="bold"></TextView>
+    <ImageView
+        android:id="@+id/imageView"
+        android:layout_width="200dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:adjustViewBounds="true"
+        android:scaleType="centerInside"
+        app:srcCompat="@drawable/word_headphones"/>
+
+    <TextView
+        android:id="@+id/main_username_txt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
+        android:fontFamily="@font/dm_serif_text"
+        android:text="Welcome"
+        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        android:textColor="#FFFFFF"
+        android:textSize="20dp"
+        android:textStyle="bold"></TextView>
+
+    <LinearLayout
+
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginBottom="30dp"
+        android:orientation="horizontal">
+
+
+        <TextView
+            android:id="@+id/main_getStarted_txt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ready to get started?"
+            android:textColor="#ffffff"
+            android:textSize="25dp"></TextView>
+
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/main_login_btn"
+        android:layout_width="150dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="Login"
+        android:textColor="#ffffff"
+        android:textSize="20sp"></Button>
+
+    <TextView
+        android:id="@+id/main_notAMember_txt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Not a member? Get started today!"
+        android:textColor="#ffffff"
+        android:layout_gravity="center"
+        android:textSize="15dp"
+        tools:ignore="TextSizeCheck"
+        android:padding="20dp"></TextView>
+
+    <Button
+        android:id="@+id/main_signup_btn"
+        android:layout_width="120dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="Signup"
+        android:textColor="#ffffff"
+        android:textSize="20sp"></Button>
+
+    <TextView
+        android:id="@+id/main_rate_is_txt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="#ffffff"
+        android:layout_gravity="center"
+        android:text="Rate Here: "
+        android:textSize="15dp"
+        tools:ignore="TextSizeCheck"></TextView>
+
+    <RatingBar
+        android:id="@+id/main_ratingBar"
+        android:layout_width="250dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:numStars="5"
+        android:textColor="#ffffff"
+        android:textSize="20sp" />
+
+    <Button
+        android:id="@+id/btnBack"
+        android:layout_width="150dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="Back to Main Menu" />
+
+
+</androidx.appcompat.widget.LinearLayoutCompat>

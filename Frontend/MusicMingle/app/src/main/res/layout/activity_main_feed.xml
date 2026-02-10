@@ -1,0 +1,60 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#1a182b"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/feed_header"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="MusicMingle"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:layout_centerInParent="true" />
+
+        <ImageView
+            android:id="@+id/profile_icon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:src="@drawable/baseline_account_circle_24"
+            android:contentDescription="Profile Icon"
+            app:tint="@color/white"/>
+    </RelativeLayout>
+
+    <Button
+        android:id="@+id/post_review_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Post a Review"
+        android:textColor="#1a182b"
+        android:background="#d3d3d3"
+        android:layout_margin="12dp"
+        android:padding="10dp"/>
+
+
+    <!-- Feed Content -->
+    <ScrollView
+        android:id="@+id/scroll_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:id="@+id/review_container"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </ScrollView>
+
+</LinearLayout>
+

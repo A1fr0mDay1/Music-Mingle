@@ -1,0 +1,315 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > UserInfo</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.coms3090.musicmingle</a>
+</div>
+
+<h1>Coverage Summary for Class: UserInfo (com.coms3090.musicmingle)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">UserInfo</td>
+<td class="coverageStat">
+  <span class="percent">
+    15%
+  </span>
+  <span class="absValue">
+    (3/20)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    39.3%
+  </span>
+  <span class="absValue">
+    (11/28)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">UserInfo$HibernateInstantiator$fvezkILw</td>
+  </tr>
+  <tr>
+    <td class="name">UserInfo$HibernateInstantiator$gB3UDYZY</td>
+  </tr>
+  <tr>
+    <td class="name">UserInfo$HibernateProxy$cpeM0xrv</td>
+  </tr>
+  <tr>
+    <td class="name">UserInfo$HibernateProxy$xh1Lnl2N</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    15%
+  </span>
+  <span class="absValue">
+    (3/20)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    39.3%
+  </span>
+  <span class="absValue">
+    (11/28)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.coms3090.musicmingle;
+&nbsp;
+&nbsp;
+&nbsp;import com.coms3090.musicmingle.feed.Feed;
+&nbsp;import com.coms3090.musicmingle.reviews.Review;
+&nbsp;import com.fasterxml.jackson.annotation.JsonIdentityInfo;
+&nbsp;import com.fasterxml.jackson.annotation.JsonManagedReference;
+&nbsp;import com.fasterxml.jackson.annotation.ObjectIdGenerators;
+&nbsp;import jakarta.persistence.*;
+&nbsp;import org.apache.catalina.User;
+&nbsp;import org.springframework.beans.factory.annotation.Autowired;
+&nbsp;
+&nbsp;import java.lang.reflect.Array;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.HashSet;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Set;
+&nbsp;@JsonIdentityInfo(
+&nbsp;        generator = ObjectIdGenerators.PropertyGenerator.class,
+&nbsp;        property = &quot;username&quot;
+&nbsp;)
+&nbsp;@Entity
+&nbsp;public class UserInfo {
+&nbsp;
+&nbsp;
+&nbsp;    @Id
+&nbsp;    private String username;
+&nbsp;    private String password;
+&nbsp;    private String email;
+&nbsp;
+&nbsp;    //@ManyToMany(mappedBy = &quot;following&quot;)
+&nbsp;    //@ManyToMany
+&nbsp;
+&nbsp;//    @ManyToMany(mappedBy = &quot;following&quot;)
+&nbsp;//    private Set&lt;UserInfo&gt; followers = new HashSet&lt;UserInfo&gt;();
+&nbsp;//
+&nbsp;////    @JoinTable(name=&quot;FollowRelations&quot;, joinColumns = {@JoinColumn(name=&quot;UserId&quot;)}, inverseJoinColumns = {@JoinColumn(name=&quot;ParentId&quot;)})
+&nbsp;//    @JoinTable(name=&quot;follow_relations&quot;, joinColumns = {@JoinColumn(name=&quot;follower_id&quot;)}, inverseJoinColumns = {@JoinColumn(name=&quot;following_id&quot;)})
+&nbsp;//    @ManyToMany
+&nbsp;//    private Set&lt;UserInfo&gt; following = new HashSet&lt;UserInfo&gt;();
+&nbsp;
+<b class="fc">&nbsp;@ManyToMany(mappedBy = &quot;following&quot;)</b>
+&nbsp;private Set&lt;UserInfo&gt; followers = new HashSet&lt;UserInfo&gt;();
+&nbsp;
+&nbsp;//    @JoinTable(name=&quot;FollowRelations&quot;, joinColumns = {@JoinColumn(name=&quot;UserId&quot;)}, inverseJoinColumns = {@JoinColumn(name=&quot;ParentId&quot;)})
+&nbsp;
+<b class="fc">&nbsp;@JoinTable(name=&quot;follow_relations&quot;, joinColumns = {@JoinColumn(name=&quot;follower_id&quot;)}, inverseJoinColumns = {@JoinColumn(name=&quot;following_id&quot;)})</b>
+&nbsp;@ManyToMany
+&nbsp;private Set&lt;UserInfo&gt; following = new HashSet&lt;UserInfo&gt;();
+&nbsp;
+&nbsp;
+&nbsp;//    @OneToMany(mappedBy = &quot;following&quot;)
+&nbsp;//    Set&lt;FollowTransaction&gt; following;
+&nbsp;//
+&nbsp;//    @OneToMany(mappedBy = &quot;follower&quot;)
+&nbsp;//    Set&lt;FollowTransaction&gt; followers;
+&nbsp;
+&nbsp;    private Long recentReview; //stores the ID of the review, not the review itself.
+&nbsp;    private String bio;
+&nbsp;    private int followingCount;
+&nbsp;
+&nbsp;    @OneToOne
+&nbsp;    private Feed feed;
+&nbsp;
+&nbsp;    private List&lt;Long&gt; likedReviews;
+&nbsp;
+<b class="fc">&nbsp;    public UserInfo(){</b>
+&nbsp;        //bio = &quot;&quot;;
+<b class="fc">&nbsp;        followingCount = 0;</b>
+&nbsp;        //following = new ArrayList&lt;&gt;();
+&nbsp;        //recentReview = new Review();
+&nbsp;    }
+&nbsp;
+&nbsp;    // Constructor
+<b class="fc">&nbsp;    public UserInfo(String username, String password, String email) {</b>
+<b class="fc">&nbsp;        this.username = username;</b>
+<b class="fc">&nbsp;        this.password = password;</b>
+<b class="fc">&nbsp;        this.email = email;</b>
+&nbsp;        //bio = &quot;&quot;;
+<b class="fc">&nbsp;        followingCount = 0;</b>
+<b class="fc">&nbsp;        likedReviews = new ArrayList&lt;Long&gt;();</b>
+&nbsp;        //recentReview = new Review();
+&nbsp;    }
+&nbsp;
+&nbsp;    @OneToMany(mappedBy = &quot;user&quot;)
+&nbsp;    private List&lt;Review&gt; reviews;
+&nbsp;
+&nbsp;    // Getters and Setters
+&nbsp;    public String getUsername() {
+<b class="nc">&nbsp;        return username;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setUsername(String username) {
+<b class="nc">&nbsp;        this.username = username;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getPassword() {
+<b class="fc">&nbsp;        return password;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setPassword(String password) {
+<b class="nc">&nbsp;        this.password = password;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getEmail() {
+<b class="nc">&nbsp;        return email;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setEmail(String email) {
+<b class="nc">&nbsp;        this.email = email;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public List&lt;Review&gt; getReviews() {
+<b class="nc">&nbsp;        return reviews;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+<b class="nc">&nbsp;    public int getFollowingCount(){ return followingCount; }</b>
+&nbsp;
+<b class="nc">&nbsp;    public void initializeFollowingCount(){followingCount = 0;}</b>
+&nbsp;
+<b class="nc">&nbsp;    public Set&lt;UserInfo&gt; getFollowers(){ return followers; }</b>
+<b class="nc">&nbsp;    public Set&lt;UserInfo&gt; getFollowing(){ return following; }</b>
+&nbsp;
+<b class="nc">&nbsp;    public String getBio(){ return bio; }</b>
+&nbsp;
+<b class="nc">&nbsp;    public void setBio(String bio){ this.bio = bio; }</b>
+&nbsp;
+<b class="nc">&nbsp;    public Long getRecentReview(){ return recentReview; }</b>
+&nbsp;
+<b class="nc">&nbsp;    public void setRecentReview(Long recentReview){this.recentReview = recentReview;}</b>
+&nbsp;
+&nbsp;    public List&lt;Long&gt; getLikedReviews(){
+<b class="nc">&nbsp;        return likedReviews;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setLikedReviews(List&lt;Long&gt; likedReviews){
+<b class="nc">&nbsp;        this.likedReviews = likedReviews;</b>
+&nbsp;    }
+&nbsp;    public boolean isFollowing(UserInfo user){
+<b class="nc">&nbsp;        return following.contains(user);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;//    public void setFollowing(Set&lt;FollowTransaction&gt; followingList){
+&nbsp;//        this.following = followingList;
+&nbsp;//    }
+&nbsp;//
+&nbsp;//    public Set&lt;FollowTransaction&gt; getFollowers(){
+&nbsp;//        return followers;
+&nbsp;//    }
+&nbsp;
+&nbsp;
+&nbsp;   // public void follow(UserInfo user){
+&nbsp;//        if(followingList == null){
+&nbsp;//            instantiateFollowingList();
+&nbsp;//        }
+&nbsp;//        FollowTransaction ft = new FollowTransaction(user, this);
+&nbsp;//        if(FollowTransactionRepository.findByFollowerAndFollowing(user, this)){
+&nbsp;//            FollowTransactionRepository.save(ft);
+&nbsp;//            followingCount++;
+&nbsp;//            //user.getFollowers().add();
+&nbsp;//        }
+&nbsp;//    }
+&nbsp;
+&nbsp;//     public void follow(UserInfo user){
+&nbsp;//
+&nbsp;//        if(!following.contains(user)){
+&nbsp;//            following.add(user);
+&nbsp;//            followingCount++;
+&nbsp;//            //user.getFollowers().add();
+&nbsp;//        }
+&nbsp;//    }
+&nbsp;
+&nbsp;
+&nbsp;//
+&nbsp;//    public void unfollow(UserInfo user){
+&nbsp;////        if(followingList == null){
+&nbsp;////            instantiateFollowingList();
+&nbsp;////        }
+&nbsp;//        FollowTransaction ft = new FollowTransaction(user, this);
+&nbsp;//        if(following.contains(ft)){
+&nbsp;//            following.remove(ft);
+&nbsp;//            followingCount--;
+&nbsp;//            //user.getFollowers().remove(this);
+&nbsp;//        }
+&nbsp;//    }
+&nbsp;//
+&nbsp;//    public int getId(){ return id; }
+&nbsp;//
+&nbsp;//    public void setId(int id){ this.id = id; }
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-04-22 18:26</div>
+</div>
+</body>
+</html>

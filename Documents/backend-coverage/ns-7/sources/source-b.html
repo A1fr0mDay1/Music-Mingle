@@ -1,0 +1,373 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ForumThreadController</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.coms3090.musicmingle.discussion</a>
+</div>
+
+<h1>Coverage Summary for Class: ForumThreadController (com.coms3090.musicmingle.discussion)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ForumThreadController</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    36.4%
+  </span>
+  <span class="absValue">
+    (8/22)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (1/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (15/30)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.coms3090.musicmingle.discussion;
+&nbsp;
+&nbsp;import io.swagger.v3.oas.annotations.Operation;
+&nbsp;import io.swagger.v3.oas.annotations.Parameter;
+&nbsp;import io.swagger.v3.oas.annotations.responses.ApiResponse;
+&nbsp;import io.swagger.v3.oas.annotations.responses.ApiResponses;
+&nbsp;import io.swagger.v3.oas.annotations.parameters.RequestBody;
+&nbsp;import org.springframework.beans.factory.annotation.Autowired;
+&nbsp;import org.springframework.http.ResponseEntity;
+&nbsp;import org.springframework.web.bind.annotation.*;
+&nbsp;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;@RestController
+&nbsp;@RequestMapping(&quot;/forumThreads&quot;)
+<b class="fc">&nbsp;public class ForumThreadController {</b>
+&nbsp;
+&nbsp;    @Autowired
+&nbsp;    private ForumThreadRepository threadRepo;
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Get all forum threads&quot;, description = &quot;Returns a list of all forum threads.&quot;)
+&nbsp;    @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Successfully retrieved threads&quot;)
+&nbsp;    @GetMapping
+&nbsp;    public List&lt;ForumThread&gt; getAllThreads() {
+<b class="fc">&nbsp;        return threadRepo.findAll();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Get threads by category&quot;, description = &quot;Returns threads for a given category ID.&quot;)
+&nbsp;    @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Successfully retrieved threads&quot;)
+&nbsp;    @GetMapping(&quot;/search/byCategory&quot;)
+&nbsp;    public List&lt;ForumThread&gt; getThreadsByCategory(@Parameter(description = &quot;Category ID&quot;) @RequestParam Long categoryId) {
+<b class="fc">&nbsp;        return threadRepo.findByCategoryId(categoryId);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Find threads by category ID&quot;, description = &quot;Returns threads belonging to a specific category.&quot;)
+&nbsp;    @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Successfully retrieved threads&quot;)
+&nbsp;    @GetMapping(&quot;/search/findByCategoryId&quot;)
+&nbsp;    public List&lt;ForumThread&gt; findByCategoryId(@Parameter(description = &quot;Category ID&quot;) @RequestParam Long categoryId) {
+<b class="nc">&nbsp;        return threadRepo.findByCategoryId(categoryId);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Get a thread by ID&quot;, description = &quot;Returns a specific thread by its ID.&quot;)
+&nbsp;    @ApiResponses({
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Thread found&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Thread not found&quot;)
+&nbsp;    })
+&nbsp;    @GetMapping(&quot;/{id}&quot;)
+&nbsp;    public ResponseEntity&lt;ForumThread&gt; getThreadById(@Parameter(description = &quot;Thread ID&quot;) @PathVariable Long id) {
+<b class="fc">&nbsp;        return threadRepo.findById(id)</b>
+<b class="fc">&nbsp;                .map(ResponseEntity::ok)</b>
+<b class="fc">&nbsp;                .orElse(ResponseEntity.notFound().build());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Create a new thread&quot;, description = &quot;Creates a new forum thread.&quot;)
+&nbsp;    @ApiResponse(responseCode = &quot;201&quot;, description = &quot;Thread created successfully&quot;)
+&nbsp;    @PostMapping
+&nbsp;    public ForumThread createThread(@RequestBody(description = &quot;Thread to create&quot;) @org.springframework.web.bind.annotation.RequestBody ForumThread thread) {
+<b class="fc">&nbsp;        return threadRepo.save(thread);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Update a thread&quot;, description = &quot;Updates an existing forum thread.&quot;)
+&nbsp;    @ApiResponses({
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Thread updated successfully&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Thread not found&quot;)
+&nbsp;    })
+&nbsp;    @PutMapping(&quot;/{id}&quot;)
+&nbsp;    public ResponseEntity&lt;ForumThread&gt; updateThread(
+&nbsp;            @Parameter(description = &quot;Thread ID&quot;) @PathVariable Long id,
+&nbsp;            @RequestBody(description = &quot;Updated thread&quot;) @org.springframework.web.bind.annotation.RequestBody ForumThread threadDetails) {
+<b class="fc">&nbsp;        return threadRepo.findById(id)</b>
+<b class="fc">&nbsp;                .map(thread -&gt; {</b>
+<b class="fc">&nbsp;                    thread.setTitle(threadDetails.getTitle());</b>
+<b class="fc">&nbsp;                    return ResponseEntity.ok(threadRepo.save(thread));</b>
+&nbsp;                })
+<b class="fc">&nbsp;                .orElse(ResponseEntity.notFound().build());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Partially update a thread&quot;, description = &quot;Updates specific fields of an existing forum thread.&quot;)
+&nbsp;    @ApiResponses({
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Thread updated successfully&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Thread not found&quot;)
+&nbsp;    })
+&nbsp;    @PatchMapping(&quot;/{id}&quot;)
+&nbsp;    public ResponseEntity&lt;ForumThread&gt; patchThread(
+&nbsp;            @Parameter(description = &quot;Thread ID&quot;) @PathVariable Long id,
+&nbsp;            @RequestBody(description = &quot;Thread fields to update&quot;) @org.springframework.web.bind.annotation.RequestBody ForumThread threadDetails) {
+&nbsp;        // Implementation handled by Spring Data REST
+<b class="nc">&nbsp;        return null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Delete a thread&quot;, description = &quot;Deletes a forum thread by ID.&quot;)
+&nbsp;    @ApiResponses({
+&nbsp;            @ApiResponse(responseCode = &quot;204&quot;, description = &quot;Thread deleted successfully&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Thread not found&quot;)
+&nbsp;    })
+&nbsp;    @DeleteMapping(&quot;/{id}&quot;)
+&nbsp;    public ResponseEntity&lt;Void&gt; deleteThread(@Parameter(description = &quot;Thread ID&quot;) @PathVariable Long id) {
+<b class="pc">&nbsp;        if (threadRepo.existsById(id)) {</b>
+<b class="fc">&nbsp;            threadRepo.deleteById(id);</b>
+<b class="fc">&nbsp;            return ResponseEntity.noContent().build();</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            return ResponseEntity.notFound().build();</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    // Auto-generated category relationship endpoints
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Get category of a thread&quot;, description = &quot;Returns the category that contains this thread.&quot;)
+&nbsp;    @ApiResponses({
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Category found&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Thread not found&quot;)
+&nbsp;    })
+&nbsp;    @GetMapping(&quot;/{id}/category&quot;)
+&nbsp;    public ResponseEntity&lt;ForumCategory&gt; getThreadCategory(@Parameter(description = &quot;Thread ID&quot;) @PathVariable Long id) {
+&nbsp;        // Implementation handled by Spring Data REST
+<b class="nc">&nbsp;        return null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Get specific category of a thread&quot;, description = &quot;Returns a specific category relationship for a thread.&quot;)
+&nbsp;    @ApiResponses({
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Category found&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Thread or category not found&quot;)
+&nbsp;    })
+&nbsp;    @GetMapping(&quot;/{id}/category/{propertyId}&quot;)
+&nbsp;    public ResponseEntity&lt;ForumCategory&gt; getThreadCategoryProperty(
+&nbsp;            @Parameter(description = &quot;Thread ID&quot;) @PathVariable Long id,
+&nbsp;            @Parameter(description = &quot;Category ID&quot;) @PathVariable Long propertyId) {
+&nbsp;        // Implementation handled by Spring Data REST
+<b class="nc">&nbsp;        return null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Set category for a thread&quot;, description = &quot;Associates a category with a thread.&quot;)
+&nbsp;    @ApiResponses({
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Category set successfully&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Thread not found&quot;)
+&nbsp;    })
+&nbsp;    @PutMapping(&quot;/{id}/category&quot;)
+&nbsp;    public ResponseEntity&lt;Void&gt; setCategoryForThread(
+&nbsp;            @Parameter(description = &quot;Thread ID&quot;) @PathVariable Long id,
+&nbsp;            @RequestBody(description = &quot;Category to set&quot;) @org.springframework.web.bind.annotation.RequestBody ForumCategory category) {
+&nbsp;        // Implementation handled by Spring Data REST
+<b class="nc">&nbsp;        return null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Update category of a thread&quot;, description = &quot;Updates the category relationship for a thread.&quot;)
+&nbsp;    @ApiResponses({
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Category updated successfully&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Thread not found&quot;)
+&nbsp;    })
+&nbsp;    @PatchMapping(&quot;/{id}/category&quot;)
+&nbsp;    public ResponseEntity&lt;Void&gt; patchCategoryForThread(
+&nbsp;            @Parameter(description = &quot;Thread ID&quot;) @PathVariable Long id,
+&nbsp;            @RequestBody(description = &quot;Category fields to update&quot;) @org.springframework.web.bind.annotation.RequestBody ForumCategory category) {
+&nbsp;        // Implementation handled by Spring Data REST
+<b class="nc">&nbsp;        return null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Remove category from a thread&quot;, description = &quot;Removes the category association from a thread.&quot;)
+&nbsp;    @ApiResponses({
+&nbsp;            @ApiResponse(responseCode = &quot;204&quot;, description = &quot;Category removed successfully&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Thread not found&quot;)
+&nbsp;    })
+&nbsp;    @DeleteMapping(&quot;/{id}/category&quot;)
+&nbsp;    public ResponseEntity&lt;Void&gt; deleteCategoryFromThread(@Parameter(description = &quot;Thread ID&quot;) @PathVariable Long id) {
+&nbsp;        // Implementation handled by Spring Data REST
+<b class="nc">&nbsp;        return null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Remove specific category from a thread&quot;, description = &quot;Removes a specific category association from a thread.&quot;)
+&nbsp;    @ApiResponses({
+&nbsp;            @ApiResponse(responseCode = &quot;204&quot;, description = &quot;Category removed successfully&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Thread or category not found&quot;)
+&nbsp;    })
+&nbsp;    @DeleteMapping(&quot;/{id}/category/{propertyId}&quot;)
+&nbsp;    public ResponseEntity&lt;Void&gt; deleteSpecificCategoryFromThread(
+&nbsp;            @Parameter(description = &quot;Thread ID&quot;) @PathVariable Long id,
+&nbsp;            @Parameter(description = &quot;Category ID&quot;) @PathVariable Long propertyId) {
+&nbsp;        // Implementation handled by Spring Data REST
+<b class="nc">&nbsp;        return null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // Auto-generated posts relationship endpoints
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Get posts of a thread&quot;, description = &quot;Returns all posts belonging to this thread.&quot;)
+&nbsp;    @ApiResponses({
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Posts found&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Thread not found&quot;)
+&nbsp;    })
+&nbsp;    @GetMapping(&quot;/{id}/posts&quot;)
+&nbsp;    public ResponseEntity&lt;List&lt;ForumPost&gt;&gt; getThreadPosts(@Parameter(description = &quot;Thread ID&quot;) @PathVariable Long id) {
+&nbsp;        // Implementation handled by Spring Data REST
+<b class="nc">&nbsp;        return null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Get specific post in a thread&quot;, description = &quot;Returns a specific post within a thread.&quot;)
+&nbsp;    @ApiResponses({
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Post found&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Thread or post not found&quot;)
+&nbsp;    })
+&nbsp;    @GetMapping(&quot;/{id}/posts/{propertyId}&quot;)
+&nbsp;    public ResponseEntity&lt;ForumPost&gt; getThreadPost(
+&nbsp;            @Parameter(description = &quot;Thread ID&quot;) @PathVariable Long id,
+&nbsp;            @Parameter(description = &quot;Post ID&quot;) @PathVariable Long propertyId) {
+&nbsp;        // Implementation handled by Spring Data REST
+<b class="nc">&nbsp;        return null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Set posts for a thread&quot;, description = &quot;Associates multiple posts with a thread.&quot;)
+&nbsp;    @ApiResponses({
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Posts set successfully&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Thread not found&quot;)
+&nbsp;    })
+&nbsp;    @PutMapping(&quot;/{id}/posts&quot;)
+&nbsp;    public ResponseEntity&lt;Void&gt; setPostsForThread(
+&nbsp;            @Parameter(description = &quot;Thread ID&quot;) @PathVariable Long id,
+&nbsp;            @RequestBody(description = &quot;Posts to set&quot;) @org.springframework.web.bind.annotation.RequestBody List&lt;ForumPost&gt; posts) {
+&nbsp;        // Implementation handled by Spring Data REST
+<b class="nc">&nbsp;        return null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Update posts in a thread&quot;, description = &quot;Updates the posts associated with a thread.&quot;)
+&nbsp;    @ApiResponses({
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Posts updated successfully&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Thread not found&quot;)
+&nbsp;    })
+&nbsp;    @PatchMapping(&quot;/{id}/posts&quot;)
+&nbsp;    public ResponseEntity&lt;Void&gt; patchPostsForThread(
+&nbsp;            @Parameter(description = &quot;Thread ID&quot;) @PathVariable Long id,
+&nbsp;            @RequestBody(description = &quot;Posts to update&quot;) @org.springframework.web.bind.annotation.RequestBody List&lt;ForumPost&gt; posts) {
+&nbsp;        // Implementation handled by Spring Data REST
+<b class="nc">&nbsp;        return null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Remove all posts from a thread&quot;, description = &quot;Removes all post associations from a thread.&quot;)
+&nbsp;    @ApiResponses({
+&nbsp;            @ApiResponse(responseCode = &quot;204&quot;, description = &quot;Posts removed successfully&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Thread not found&quot;)
+&nbsp;    })
+&nbsp;    @DeleteMapping(&quot;/{id}/posts&quot;)
+&nbsp;    public ResponseEntity&lt;Void&gt; deleteAllPostsFromThread(@Parameter(description = &quot;Thread ID&quot;) @PathVariable Long id) {
+&nbsp;        // Implementation handled by Spring Data REST
+<b class="nc">&nbsp;        return null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Remove specific post from a thread&quot;, description = &quot;Removes a specific post association from a thread.&quot;)
+&nbsp;    @ApiResponses({
+&nbsp;            @ApiResponse(responseCode = &quot;204&quot;, description = &quot;Post removed successfully&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Thread or post not found&quot;)
+&nbsp;    })
+&nbsp;    @DeleteMapping(&quot;/{id}/posts/{propertyId}&quot;)
+&nbsp;    public ResponseEntity&lt;Void&gt; deletePostFromThread(
+&nbsp;            @Parameter(description = &quot;Thread ID&quot;) @PathVariable Long id,
+&nbsp;            @Parameter(description = &quot;Post ID&quot;) @PathVariable Long propertyId) {
+&nbsp;        // Implementation handled by Spring Data REST
+<b class="nc">&nbsp;        return null;</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-05-08 00:21</div>
+</div>
+</body>
+</html>

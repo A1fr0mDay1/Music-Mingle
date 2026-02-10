@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="#FFFFFF"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:padding="16dp"
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- Header -->
+        <TextView
+            android:text="Post a Review"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#1a182b"
+            android:layout_gravity="center"
+            android:layout_marginBottom="16dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <!-- Album Title -->
+        <EditText
+            android:id="@+id/album_title_text"
+            android:hint="Album Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#1a182b"
+            android:textColor="#000000"
+            android:textColorHint="#808080" />
+
+        <!-- Album Artist -->
+        <EditText
+            android:id="@+id/album_artist_text"
+            android:hint="Album Artist"
+            android:layout_marginTop="12dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#1a182b"
+            android:textColor="#000000"
+            android:textColorHint="#808080" />
+
+        <!-- Album Year -->
+        <EditText
+            android:id="@+id/album_year_text"
+            android:hint="Release Year"
+            android:layout_marginTop="12dp"
+            android:inputType="number"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#1a182b"
+            android:textColor="#000000"
+            android:textColorHint="#808080" />
+
+        <!-- RatingBar -->
+        <TextView
+            android:text="Rating"
+            android:layout_marginTop="16dp"
+            android:textColor="#1a182b"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+        <RatingBar
+            android:id="@+id/rating_bar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:numStars="5"
+            android:stepSize="1" />
+
+        <!-- Review Body -->
+        <EditText
+            android:id="@+id/review_text"
+            android:hint="Write your review..."
+            android:layout_marginTop="16dp"
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:gravity="top"
+            android:backgroundTint="#1a182b"
+            android:textColor="#000000"
+            android:textColorHint="#808080"
+            android:inputType="textMultiLine" />
+
+        <!-- Submit Button -->
+        <Button
+            android:id="@+id/submit_review_btn"
+            android:layout_marginTop="20dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Submit Review"
+            android:textColor="#FFFFFF"
+            android:background="#1a182b"
+            android:padding="10dp" />
+
+        <Button
+            android:id="@+id/back_btn"
+            android:layout_marginTop="20dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Back"
+            android:textColor="#FFFFFF"
+            android:background="#1a182b"
+            android:padding="10dp" />
+
+    </LinearLayout>
+</ScrollView>

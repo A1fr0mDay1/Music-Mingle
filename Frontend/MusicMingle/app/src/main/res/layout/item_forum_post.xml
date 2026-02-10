@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="12dp"
+    android:background="@android:color/white"
+    android:layout_marginBottom="6dp"
+    android:elevation="2dp">
+
+    <!-- author -->
+    <TextView
+        android:id="@+id/postAuthorText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="By: user"
+        android:textStyle="bold"
+        android:textColor="@color/dark_teal"
+        android:textSize="14sp" />
+
+    <!-- content -->
+    <TextView
+        android:id="@+id/postContentText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Post content..."
+        android:textSize="16sp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:textColor="#000000" />
+
+    <!-- date -->
+    <TextView
+        android:id="@+id/postDateText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Apr 18, 2025"
+        android:textSize="12sp"
+        android:textColor="#888888"
+        android:paddingBottom="6dp" />
+
+    <!-- edit/delete buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="end">
+
+        <TextView
+            android:id="@+id/editPostButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Edit"
+            android:textColor="@color/dark_teal"
+            android:layout_gravity="center_vertical"
+            android:paddingStart="16dp"
+            android:textSize="14sp"/>
+
+        <TextView
+            android:id="@+id/deletePostButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Delete"
+            android:textColor="@android:color/holo_red_dark"
+            android:layout_gravity="center_vertical"
+            android:paddingStart="16dp"
+            android:textSize="14sp"/>
+    </LinearLayout>
+
+</LinearLayout>

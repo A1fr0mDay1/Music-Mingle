@@ -1,0 +1,258 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > FavoriteService</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.coms3090.musicmingle.favorites</a>
+</div>
+
+<h1>Coverage Summary for Class: FavoriteService (com.coms3090.musicmingle.favorites)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">FavoriteService</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (8/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    66.7%
+  </span>
+  <span class="absValue">
+    (8/12)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    93.9%
+  </span>
+  <span class="absValue">
+    (31/33)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">FavoriteService$$SpringCGLIB$$0</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (8/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    66.7%
+  </span>
+  <span class="absValue">
+    (8/12)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    93.9%
+  </span>
+  <span class="absValue">
+    (31/33)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.coms3090.musicmingle.favorites;
+&nbsp;
+&nbsp;import com.coms3090.musicmingle.DeezerApi.DeezerApiClient;
+&nbsp;import com.coms3090.musicmingle.DeezerApi.DeezerTrack;
+&nbsp;import com.coms3090.musicmingle.favorites.Favorite;
+&nbsp;import com.coms3090.musicmingle.favorites.FavoriteRepository;
+&nbsp;import org.springframework.beans.factory.annotation.Autowired;
+&nbsp;import org.springframework.stereotype.Service;
+&nbsp;import org.springframework.transaction.annotation.Transactional;
+&nbsp;
+&nbsp;import java.io.IOException;
+&nbsp;import java.time.LocalDateTime;
+&nbsp;import java.time.format.DateTimeFormatter;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Optional;
+&nbsp;
+&nbsp;@Service
+&nbsp;public class FavoriteService {
+&nbsp;
+&nbsp;    private final FavoriteRepository favoriteRepository;
+&nbsp;    private final DeezerApiClient deezerApiClient;
+&nbsp;
+&nbsp;    @Autowired
+<b class="fc">&nbsp;    public FavoriteService(FavoriteRepository favoriteRepository, DeezerApiClient deezerApiClient) {</b>
+<b class="fc">&nbsp;        this.favoriteRepository = favoriteRepository;</b>
+<b class="fc">&nbsp;        this.deezerApiClient = deezerApiClient;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Get all favorites for a user
+&nbsp;     */
+&nbsp;    public List&lt;Favorite&gt; getUserFavorites(String userId) {
+<b class="fc">&nbsp;        return favoriteRepository.findByUserId(userId);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Check if a track is in user&#39;s favorites
+&nbsp;     */
+&nbsp;    public boolean isTrackFavorited(String userId, String trackId) {
+<b class="fc">&nbsp;        return favoriteRepository.existsByUserIdAndTrackId(userId, trackId);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Add a track to favorites
+&nbsp;     */
+&nbsp;    @Transactional
+&nbsp;    public Favorite addToFavorites(String userId, String trackId) throws IOException {
+&nbsp;        // Check if already in favorites
+<b class="fc">&nbsp;        if (isTrackFavorited(userId, trackId)) {</b>
+<b class="fc">&nbsp;            Optional&lt;Favorite&gt; existingFavorite = favoriteRepository.findByUserIdAndTrackId(userId, trackId);</b>
+<b class="fc">&nbsp;            return existingFavorite.orElse(null);</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        // Get track details from Deezer
+<b class="fc">&nbsp;        DeezerTrack track = deezerApiClient.getTrack(trackId);</b>
+&nbsp;
+&nbsp;        // Create new favorite
+<b class="fc">&nbsp;        Favorite favorite = new Favorite(</b>
+&nbsp;                userId,
+<b class="fc">&nbsp;                track.getId(),</b>
+<b class="fc">&nbsp;                track.getTitle(),</b>
+<b class="fc">&nbsp;                track.getArtist(),</b>
+<b class="fc">&nbsp;                track.getAlbumCover(),</b>
+<b class="fc">&nbsp;                track.getPreviewUrl(),</b>
+<b class="fc">&nbsp;                LocalDateTime.now().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME)</b>
+&nbsp;        );
+&nbsp;
+&nbsp;        // Save to database
+<b class="fc">&nbsp;        return favoriteRepository.save(favorite);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Remove a track from favorites
+&nbsp;     */
+&nbsp;    @Transactional
+&nbsp;    public void removeFromFavorites(String userId, String trackId) {
+<b class="fc">&nbsp;        favoriteRepository.deleteByUserIdAndTrackId(userId, trackId);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Get a specific favorite
+&nbsp;     */
+&nbsp;    public Optional&lt;Favorite&gt; getFavorite(String userId, String trackId) {
+<b class="fc">&nbsp;        return favoriteRepository.findByUserIdAndTrackId(userId, trackId);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Update favorite details (for example, if track metadata changes)
+&nbsp;     */
+&nbsp;    @Transactional
+&nbsp;    public Favorite updateFavorite(Long id, Favorite updatedFavorite) {
+<b class="fc">&nbsp;        Optional&lt;Favorite&gt; favorite = favoriteRepository.findById(id);</b>
+&nbsp;
+<b class="fc">&nbsp;        if (favorite.isPresent()) {</b>
+<b class="fc">&nbsp;            Favorite existingFavorite = favorite.get();</b>
+&nbsp;
+&nbsp;            // Update fields if provided
+<b class="pc">&nbsp;            if (updatedFavorite.getTitle() != null) {</b>
+<b class="fc">&nbsp;                existingFavorite.setTitle(updatedFavorite.getTitle());</b>
+&nbsp;            }
+<b class="pc">&nbsp;            if (updatedFavorite.getArtist() != null) {</b>
+<b class="fc">&nbsp;                existingFavorite.setArtist(updatedFavorite.getArtist());</b>
+&nbsp;            }
+<b class="pc">&nbsp;            if (updatedFavorite.getAlbumCover() != null) {</b>
+<b class="nc">&nbsp;                existingFavorite.setAlbumCover(updatedFavorite.getAlbumCover());</b>
+&nbsp;            }
+<b class="pc">&nbsp;            if (updatedFavorite.getPreviewUrl() != null) {</b>
+<b class="nc">&nbsp;                existingFavorite.setPreviewUrl(updatedFavorite.getPreviewUrl());</b>
+&nbsp;            }
+&nbsp;
+<b class="fc">&nbsp;            return favoriteRepository.save(existingFavorite);</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        return null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Delete a favorite by ID
+&nbsp;     */
+&nbsp;    @Transactional
+&nbsp;    public void deleteFavorite(Long id) {
+<b class="fc">&nbsp;        favoriteRepository.deleteById(id);</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-05-08 00:21</div>
+</div>
+</body>
+</html>

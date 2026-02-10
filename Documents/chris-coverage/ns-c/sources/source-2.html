@@ -1,0 +1,206 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Notification</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.coms3090.musicmingle.websockets.Notifications</a>
+</div>
+
+<h1>Coverage Summary for Class: Notification (com.coms3090.musicmingle.websockets.Notifications)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Notification</td>
+<td class="coverageStat">
+  <span class="percent">
+    5.3%
+  </span>
+  <span class="absValue">
+    (1/19)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    3%
+  </span>
+  <span class="absValue">
+    (1/33)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">Notification$HibernateInstantiator$AYglf3On</td>
+  </tr>
+  <tr>
+    <td class="name">Notification$HibernateInstantiator$jhe41Ym4</td>
+  </tr>
+  <tr>
+    <td class="name">Notification$HibernateProxy$eMDDwAO6</td>
+  </tr>
+  <tr>
+    <td class="name">Notification$HibernateProxy$ggGUUCCX</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    5.3%
+  </span>
+  <span class="absValue">
+    (1/19)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    3%
+  </span>
+  <span class="absValue">
+    (1/33)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.coms3090.musicmingle.websockets.Notifications;
+&nbsp;
+&nbsp;import java.net.URL;
+&nbsp;import java.util.Date;
+&nbsp;
+&nbsp;
+&nbsp;import com.fasterxml.jackson.annotation.JsonBackReference;
+&nbsp;import com.fasterxml.jackson.annotation.JsonManagedReference;
+&nbsp;import jakarta.persistence.*;
+&nbsp;
+&nbsp;@Entity
+&nbsp;public class Notification {
+&nbsp;
+&nbsp;    @Id
+&nbsp;    @GeneratedValue(strategy = GenerationType.IDENTITY)
+&nbsp;    Long id;
+&nbsp;    private String title;
+&nbsp;    private String content;
+&nbsp;    private URL imageURL;
+&nbsp;    @OneToOne//(cascade = CascadeType.ALL)
+&nbsp;    @JoinColumn(name = &quot;intent_id&quot;, referencedColumnName = &quot;id&quot;)
+&nbsp;    @JsonManagedReference
+&nbsp;    private Intent intent;
+&nbsp;    private Date timestamp;
+&nbsp;    private boolean isSent;
+&nbsp;    private String username;
+&nbsp;
+<b class="fc">&nbsp;    public Notification(){</b>
+&nbsp;
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    public Notification(String title, String content, URL imageURL, Intent action, Date timestamp, String username){</b>
+<b class="nc">&nbsp;        this.title = title;</b>
+<b class="nc">&nbsp;        this.content = content;</b>
+<b class="nc">&nbsp;        this.imageURL = imageURL;</b>
+<b class="nc">&nbsp;        this.intent = action;</b>
+<b class="nc">&nbsp;        this.timestamp = timestamp;</b>
+<b class="nc">&nbsp;        this.username = username;</b>
+<b class="nc">&nbsp;        isSent = false;</b>
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    public Notification(String title, String content, URL imageURL, Intent intent, String username){</b>
+<b class="nc">&nbsp;        this.title = title;</b>
+<b class="nc">&nbsp;        this.content = content;</b>
+<b class="nc">&nbsp;        this.imageURL= imageURL;</b>
+<b class="nc">&nbsp;        this.intent = intent;</b>
+<b class="nc">&nbsp;        this.timestamp = new Date();</b>
+<b class="nc">&nbsp;        this.username = username;</b>
+<b class="nc">&nbsp;        isSent = false;</b>
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    public String getTitle(){return title;}</b>
+&nbsp;    
+<b class="nc">&nbsp;    public void setTitle(String title){this.title = title;}</b>
+&nbsp;
+<b class="nc">&nbsp;    public String getContent(){return content;}</b>
+&nbsp;    
+<b class="nc">&nbsp;    public void setContent(String content){this.content = content;}</b>
+&nbsp;
+<b class="nc">&nbsp;    public URL getImageURL(){return imageURL;}</b>
+&nbsp;    
+<b class="nc">&nbsp;    public void setImageURL(URL url){this.imageURL = url;}</b>
+&nbsp;
+<b class="nc">&nbsp;    public Date getTimestamp(){return timestamp;}</b>
+&nbsp;    
+<b class="nc">&nbsp;    public void setTimestamp(Date timestamp){this.timestamp = timestamp;}</b>
+&nbsp;
+<b class="nc">&nbsp;    public Intent getIntent(){return intent;}</b>
+&nbsp;
+<b class="nc">&nbsp;    public void setIntent(Intent intent){this.intent = intent;}</b>
+&nbsp;
+<b class="nc">&nbsp;    public boolean getIsSent(){return isSent;}</b>
+&nbsp;
+<b class="nc">&nbsp;    public void setIsSent(boolean state){isSent = state;}</b>
+&nbsp;
+<b class="nc">&nbsp;    public Long getId(){return id;}</b>
+&nbsp;
+<b class="nc">&nbsp;    public void setId(Long id){this.id = id;}</b>
+&nbsp;
+<b class="nc">&nbsp;    public String getUsername(){return username;}</b>
+&nbsp;
+<b class="nc">&nbsp;    public void setUsername(String username){this.username = username;}</b>
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-04-22 18:26</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,164 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Recommendation</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.coms3090.musicmingle.recommendations</a>
+</div>
+
+<h1>Coverage Summary for Class: Recommendation (com.coms3090.musicmingle.recommendations)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Recommendation</td>
+<td class="coverageStat">
+  <span class="percent">
+    44.4%
+  </span>
+  <span class="absValue">
+    (4/9)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    44.4%
+  </span>
+  <span class="absValue">
+    (4/9)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">Recommendation$HibernateInstantiator$K44L8Ic3</td>
+  </tr>
+  <tr>
+    <td class="name">Recommendation$HibernateProxy$cX1rEGaL</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    44.4%
+  </span>
+  <span class="absValue">
+    (4/9)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    44.4%
+  </span>
+  <span class="absValue">
+    (4/9)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.coms3090.musicmingle.recommendations;
+&nbsp;
+&nbsp;import com.coms3090.musicmingle.UserInfo;
+&nbsp;import com.coms3090.musicmingle.albums.AlbumInfo;
+&nbsp;import jakarta.persistence.*;
+&nbsp;
+&nbsp;import java.util.Date;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;@Entity
+&nbsp;public class Recommendation {
+&nbsp;    @Id
+&nbsp;    @GeneratedValue(strategy = GenerationType.IDENTITY)
+&nbsp;    private Long id;
+&nbsp;
+&nbsp;
+&nbsp;//    @OneToMany
+&nbsp;//    @JoinColumn(name=&quot;recs&quot;)
+&nbsp;    @ManyToMany
+&nbsp;    private List&lt;AlbumInfo&gt; recList;
+&nbsp;
+&nbsp;    @OneToOne(cascade = CascadeType.ALL)
+&nbsp;    @JoinColumn(name = &quot;user&quot;, referencedColumnName = &quot;username&quot;)
+&nbsp;    private UserInfo user;
+&nbsp;
+&nbsp;    private Date date;
+&nbsp;
+<b class="fc">&nbsp;    public Recommendation(){}</b>
+&nbsp;
+<b class="nc">&nbsp;    public Long getId(){ return id; }</b>
+&nbsp;
+<b class="nc">&nbsp;    public void setId(Long id){ this.id = id;}</b>
+&nbsp;
+&nbsp;
+<b class="nc">&nbsp;    public List&lt;AlbumInfo&gt; getRecList(){ return recList; }</b>
+&nbsp;
+<b class="fc">&nbsp;    public void setRecList(List&lt;AlbumInfo&gt; recList){ this.recList = recList; }</b>
+&nbsp;
+<b class="nc">&nbsp;    public UserInfo getUser(){ return user; }</b>
+&nbsp;
+<b class="fc">&nbsp;    public void setUser(UserInfo user){ this.user = user; }</b>
+&nbsp;
+<b class="nc">&nbsp;    public Date getDate(){ return date; }</b>
+&nbsp;
+<b class="fc">&nbsp;    public void setDate(Date date){this.date = date;}</b>
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-05-08 00:21</div>
+</div>
+</body>
+</html>

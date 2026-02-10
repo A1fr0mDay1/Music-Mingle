@@ -1,0 +1,180 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > FeedController</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.coms3090.musicmingle.feed</a>
+</div>
+
+<h1>Coverage Summary for Class: FeedController (com.coms3090.musicmingle.feed)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">FeedController</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (1/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    5.6%
+  </span>
+  <span class="absValue">
+    (1/18)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.coms3090.musicmingle.feed;
+&nbsp;
+&nbsp;import com.coms3090.musicmingle.Signups.UserInfoRepository;
+&nbsp;import com.coms3090.musicmingle.reviews.Review;
+&nbsp;import com.coms3090.musicmingle.reviews.ReviewRepository;
+&nbsp;import com.coms3090.musicmingle.reviews.ReviewResponse;
+&nbsp;import org.springframework.beans.factory.annotation.Autowired;
+&nbsp;import org.springframework.data.domain.Sort;
+&nbsp;import org.springframework.web.bind.annotation.GetMapping;
+&nbsp;import org.springframework.web.bind.annotation.PostMapping;
+&nbsp;import org.springframework.web.bind.annotation.RequestParam;
+&nbsp;import org.springframework.web.bind.annotation.RestController;
+&nbsp;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Set;
+&nbsp;
+&nbsp;@RestController
+<b class="fc">&nbsp;public class FeedController {</b>
+&nbsp;
+&nbsp;    @Autowired
+&nbsp;    private FeedRepository feedRepository;
+&nbsp;
+&nbsp;    @Autowired
+&nbsp;    private ReviewRepository reviewRepository;
+&nbsp;
+&nbsp;    @Autowired
+&nbsp;    private UserInfoRepository userInfoRepository;
+&nbsp;
+&nbsp;    @GetMapping(&quot;/feed&quot;)
+&nbsp;    public Feed grabFeed(@RequestParam String username){
+<b class="nc">&nbsp;        if(userInfoRepository.existsByUsername(username)){</b>
+<b class="nc">&nbsp;            Feed retFeed = (feedRepository.existsByUserUsername(username)) ? feedRepository.findByUserUsername(username) : new Feed(userInfoRepository.findByUsername(username));</b>
+<b class="nc">&nbsp;            List&lt;Review&gt; tempList = reviewRepository.findAll(Sort.by(Sort.Direction.DESC, &quot;reviewId&quot;));</b>
+<b class="nc">&nbsp;            List&lt;Review&gt; builtList = new ArrayList&lt;Review&gt;();</b>
+&nbsp;            ;
+&nbsp;            //int i = 0;
+&nbsp;//            while(tempList.size() &gt; 25){
+&nbsp;//                if(!userInfoRepository.findByUsername(username).getFollowing().contains(userInfoRepository.findByUsername(tempList.get(i).getUsername())))
+&nbsp;//                    tempList.remove(i);
+&nbsp;//                else
+&nbsp;//                    i++;
+&nbsp;//            }
+<b class="nc">&nbsp;            for(int i = 0; i &lt; tempList.size(); i++){</b>
+<b class="nc">&nbsp;                if(userInfoRepository.findByUsername(username).getFollowing().contains(userInfoRepository.findByUsername(tempList.get(i).getUsername())))</b>
+<b class="nc">&nbsp;                    builtList.add(tempList.get(i));</b>
+&nbsp;                else
+<b class="nc">&nbsp;                    i++;</b>
+&nbsp;            }
+<b class="nc">&nbsp;            int i = 0;</b>
+<b class="nc">&nbsp;                while(builtList.size() &lt; 25 &amp;&amp; i &lt; tempList.size()){</b>
+<b class="nc">&nbsp;                    if(!userInfoRepository.findByUsername(username).getFollowing().contains(userInfoRepository.findByUsername(tempList.get(i).getUsername())))</b>
+<b class="nc">&nbsp;                        builtList.add(tempList.get(i));</b>
+<b class="nc">&nbsp;                    i++;</b>
+&nbsp;                }
+&nbsp;
+<b class="nc">&nbsp;            retFeed.generateFeed(builtList);</b>
+<b class="nc">&nbsp;            feedRepository.save(retFeed);</b>
+<b class="nc">&nbsp;            return retFeed;</b>
+&nbsp;        }
+<b class="nc">&nbsp;        return new Feed();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-04-22 18:26</div>
+</div>
+</body>
+</html>

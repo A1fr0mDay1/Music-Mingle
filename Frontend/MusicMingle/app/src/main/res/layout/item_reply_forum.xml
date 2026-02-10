@@ -1,0 +1,25 @@
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="8dp"
+    android:layout_marginStart="24dp"
+    android:background="#F5F5F5">
+
+    <TextView
+        android:id="@+id/replyAuthorText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Reply Author"
+        android:textStyle="bold"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/replyContentText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Reply here..."
+        android:textSize="15sp"
+        android:layout_marginTop="2dp" />
+</LinearLayout>

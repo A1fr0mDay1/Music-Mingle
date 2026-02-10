@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:aandroid="http://schemas.android.com/apk/res-auto"
+    tools:context=".ReviewFragment">
+
+    <!-- TODO: Update blank fragment layout -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="30sp"
+        android:layout_centerInParent="true"
+        android:textColor="#113847"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/dark_navy_blue"
+            android:elevation="4dp"
+            android:popupTheme="@style/Theme.AppCompat.Light" />
+
+        <TextView
+            android:id="@+id/review_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Rate and Review"
+            android:textSize="25dp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="5dp"/>
+
+        <EditText
+            android:id="@+id/album_artist_text"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="Album Artist"
+            android:textColorHint="#949494"
+            android:gravity="center"
+            android:textColor="@color/dark_teal"/>
+
+        <EditText
+            android:id="@+id/album_title_text"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="Album Title"
+            android:textColorHint="#949494"
+            android:gravity="center"
+            android:textColor="@color/dark_teal"/>
+
+        <EditText
+            android:id="@+id/album_year_text"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="Album Year"
+            android:textColorHint="#949494"
+            android:gravity="center"
+            android:textColor="@color/dark_teal"/>
+
+
+        <!--rating bar-->
+        <RatingBar
+            android:id="@+id/rating_bar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:numStars="5"
+            android:stepSize="0.5"
+            android:rating="0"
+            android:layout_gravity="center"/>
+
+        <!--text review-->
+        <EditText
+            android:id="@+id/review_text"
+            android:layout_width="match_parent"
+            android:layout_height="250dp"
+            android:hint="Write your review here: "
+            android:textColorHint="#949494"
+            android:gravity="top|start"
+            android:inputType="textMultiLine"
+            android:textColor="@color/dark_teal"/>
+
+        <Button
+            android:id="@+id/submit_review_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="Submit"/>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="660dp"
+        android:orientation="horizontal">
+
+<!--        <Button-->
+<!--            android:id="@+id/delete_review_btn"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:text="Delete review"-->
+<!--            android:layout_marginLeft="25dp"/>-->
+
+<!--        <Button-->
+<!--            android:id="@+id/update_review_btn"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_gravity="right"-->
+<!--            android:text="Update review" />-->
+
+<!--        <Button-->
+<!--            android:id="@+id/get_review_btn"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:text="Find review" />-->
+
+    </LinearLayout>
+
+<!--        <FrameLayout-->
+<!--            android:id="@+id/fragment_container"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="match_parent" />-->
+
+</RelativeLayout>

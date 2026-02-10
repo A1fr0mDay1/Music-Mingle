@@ -1,0 +1,488 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ForumSocket</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.coms3090.musicmingle.discussion</a>
+</div>
+
+<h1>Coverage Summary for Class: ForumSocket (com.coms3090.musicmingle.discussion)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ForumSocket</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    23.5%
+  </span>
+  <span class="absValue">
+    (4/17)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/34)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    6.8%
+  </span>
+  <span class="absValue">
+    (11/162)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;// ForumSocket.java
+&nbsp;package com.coms3090.musicmingle.discussion;
+&nbsp;
+&nbsp;import java.io.IOException;
+&nbsp;import java.util.Hashtable;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Map;
+&nbsp;
+&nbsp;import com.coms3090.musicmingle.Segregation.UserBlock;
+&nbsp;import com.coms3090.musicmingle.Segregation.UserBlockRepository;
+&nbsp;import com.coms3090.musicmingle.Segregation.UserReport;
+&nbsp;import com.coms3090.musicmingle.Segregation.UserReportRepository;
+&nbsp;import com.coms3090.musicmingle.Signups.UserInfoRepository;
+&nbsp;import com.coms3090.musicmingle.UserInfo;
+&nbsp;import jakarta.websocket.OnClose;
+&nbsp;import jakarta.websocket.OnError;
+&nbsp;import jakarta.websocket.OnMessage;
+&nbsp;import jakarta.websocket.OnOpen;
+&nbsp;import jakarta.websocket.Session;
+&nbsp;import jakarta.websocket.server.PathParam;
+&nbsp;import jakarta.websocket.server.ServerEndpoint;
+&nbsp;
+&nbsp;import java.util.Set;
+&nbsp;import java.util.stream.Collectors;
+&nbsp;
+&nbsp;import org.slf4j.Logger;
+&nbsp;import org.slf4j.LoggerFactory;
+&nbsp;import org.springframework.beans.factory.annotation.Autowired;
+&nbsp;import org.springframework.stereotype.Controller;
+&nbsp;import com.fasterxml.jackson.databind.ObjectMapper;
+&nbsp;
+&nbsp;
+&nbsp;import com.coms3090.musicmingle.discussion.ForumCategory;
+&nbsp;import com.coms3090.musicmingle.discussion.ForumCategoryRepository;
+&nbsp;import com.coms3090.musicmingle.discussion.ForumThread;
+&nbsp;import com.coms3090.musicmingle.discussion.ForumThreadRepository;
+&nbsp;import com.coms3090.musicmingle.discussion.ForumPost;
+&nbsp;import com.coms3090.musicmingle.discussion.ForumPostRepository;
+&nbsp;import com.coms3090.musicmingle.Signups.UserInfoRepository;
+&nbsp;
+&nbsp;@Controller
+&nbsp;@ServerEndpoint(value = &quot;/forum/{username}&quot;)
+<b class="fc">&nbsp;public class ForumSocket {</b>
+&nbsp;
+&nbsp;    private static ForumThreadRepository threadRepo;
+&nbsp;    private static ForumPostRepository postRepo;
+&nbsp;    private static ForumCategoryRepository categoryRepo;
+<b class="fc">&nbsp;    private static ObjectMapper objectMapper = new ObjectMapper();</b>
+&nbsp;
+<b class="fc">&nbsp;    private static Map&lt;Session, String&gt; sessionUsernameMap = new Hashtable&lt;&gt;();</b>
+<b class="fc">&nbsp;    private static Map&lt;String, Session&gt; usernameSessionMap = new Hashtable&lt;&gt;();</b>
+&nbsp;    private static UserInfoRepository userInfoRepository;
+&nbsp;    private static UserBlockRepository userBlockRepository;
+&nbsp;    private static UserReportRepository userReportRepository;
+&nbsp;
+<b class="fc">&nbsp;    private final Logger logger = LoggerFactory.getLogger(ForumSocket.class);</b>
+&nbsp;
+&nbsp;    @Autowired
+&nbsp;    public void setRepositories(ForumThreadRepository threadRepo,
+&nbsp;                                ForumPostRepository postRepo,
+&nbsp;                                ForumCategoryRepository categoryRepo) {
+<b class="fc">&nbsp;        ForumSocket.threadRepo = threadRepo;</b>
+<b class="fc">&nbsp;        ForumSocket.postRepo = postRepo;</b>
+<b class="fc">&nbsp;        ForumSocket.categoryRepo = categoryRepo;</b>
+&nbsp;    }
+&nbsp;    @Autowired
+&nbsp;    public void setModerationRepositories(UserInfoRepository userInfoRepo,
+&nbsp;                                          UserBlockRepository userBlockRepo,
+&nbsp;                                          UserReportRepository userReportRepo) {
+<b class="fc">&nbsp;        ForumSocket.userInfoRepository = userInfoRepo;</b>
+<b class="fc">&nbsp;        ForumSocket.userBlockRepository = userBlockRepo;</b>
+<b class="fc">&nbsp;        ForumSocket.userReportRepository = userReportRepo;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @OnOpen
+&nbsp;    public void onOpen(Session session, @PathParam(&quot;username&quot;) String username) throws IOException {
+<b class="nc">&nbsp;        logger.info(&quot;Forum WebSocket connection opened for: &quot; + username);</b>
+&nbsp;
+&nbsp;        // Store user connection
+<b class="nc">&nbsp;        sessionUsernameMap.put(session, username);</b>
+<b class="nc">&nbsp;        usernameSessionMap.put(username, session);</b>
+&nbsp;
+&nbsp;        // Send initial forum data (categories list)
+<b class="nc">&nbsp;        sendForumCategories(session);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @OnMessage
+&nbsp;    public void onMessage(Session session, String message) throws IOException {
+<b class="nc">&nbsp;        logger.info(&quot;Received forum message: &quot; + message);</b>
+<b class="nc">&nbsp;        String username = sessionUsernameMap.get(session);</b>
+&nbsp;
+&nbsp;        try {
+&nbsp;            // Parse the message as JSON
+<b class="nc">&nbsp;            ForumMessage forumMessage = objectMapper.readValue(message, ForumMessage.class);</b>
+&nbsp;
+&nbsp;            // Handle different types of messages
+<b class="nc">&nbsp;            switch (forumMessage.getType()) {</b>
+&nbsp;                case &quot;GET_THREADS&quot;:
+<b class="nc">&nbsp;                    handleGetThreads(session, forumMessage);</b>
+&nbsp;                    break;
+&nbsp;                case &quot;GET_POSTS&quot;:
+<b class="nc">&nbsp;                    handleGetPosts(session, forumMessage);</b>
+&nbsp;                    break;
+&nbsp;                case &quot;NEW_THREAD&quot;:
+<b class="nc">&nbsp;                    handleNewThread(username, forumMessage);</b>
+&nbsp;                    break;
+&nbsp;                case &quot;NEW_POST&quot;:
+<b class="nc">&nbsp;                    handleNewPost(username, forumMessage);</b>
+&nbsp;                    break;
+&nbsp;                case &quot;DELETE_POST&quot;:
+<b class="nc">&nbsp;                    handleDeletePost(username, forumMessage);</b>
+&nbsp;                    break;
+&nbsp;                case &quot;EDIT_POST&quot;:
+<b class="nc">&nbsp;                    handleEditPost(username, forumMessage);</b>
+&nbsp;                    break;
+&nbsp;                default:
+<b class="nc">&nbsp;                    logger.warn(&quot;Unknown message type: &quot; + forumMessage.getType());</b>
+&nbsp;            }
+&nbsp;        } catch (Exception e) {
+<b class="nc">&nbsp;            logger.error(&quot;Error processing message: &quot; + e.getMessage());</b>
+<b class="nc">&nbsp;            e.printStackTrace();</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private void handleGetThreads(Session session, ForumMessage message) throws IOException {
+<b class="nc">&nbsp;        Long categoryId = Long.parseLong(message.getData().get(&quot;categoryId&quot;));</b>
+&nbsp;
+&nbsp;        // Fetch threads for the category
+<b class="nc">&nbsp;        List&lt;ForumThread&gt; threads = threadRepo.findByCategoryId(categoryId);</b>
+&nbsp;
+&nbsp;        // Convert to DTOs to avoid lazy loading issues
+<b class="nc">&nbsp;        List&lt;ForumThreadDTO&gt; threadDTOs = threads.stream()</b>
+<b class="nc">&nbsp;                .map(ForumThreadDTO::fromEntityMinimal)</b>
+<b class="nc">&nbsp;                .collect(Collectors.toList());</b>
+&nbsp;
+&nbsp;        // Send threads data to client
+<b class="nc">&nbsp;        ForumMessage response = new ForumMessage();</b>
+<b class="nc">&nbsp;        response.setType(&quot;THREADS_DATA&quot;);</b>
+<b class="nc">&nbsp;        response.getData().put(&quot;categoryId&quot;, categoryId.toString());</b>
+<b class="nc">&nbsp;        response.getData().put(&quot;threads&quot;, objectMapper.writeValueAsString(threadDTOs));</b>
+&nbsp;
+<b class="nc">&nbsp;        session.getBasicRemote().sendText(objectMapper.writeValueAsString(response));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void handleGetPosts(Session session, ForumMessage message) throws IOException {
+<b class="nc">&nbsp;        Long threadId = Long.parseLong(message.getData().get(&quot;threadId&quot;));</b>
+<b class="nc">&nbsp;        String requestingUsername = sessionUsernameMap.get(session);</b>
+&nbsp;
+&nbsp;        // Fetch thread posts
+<b class="nc">&nbsp;        List&lt;ForumPost&gt; allPosts = postRepo.findByThreadId(threadId);</b>
+&nbsp;
+&nbsp;        // Filter out posts from blocked users
+<b class="nc">&nbsp;        UserInfo requester = userInfoRepository.findByUsername(requestingUsername);</b>
+<b class="nc">&nbsp;        List&lt;UserBlock&gt; blocks = userBlockRepository.findByBlocker(requester);</b>
+<b class="nc">&nbsp;        Set&lt;String&gt; blockedUsernames = blocks.stream()</b>
+<b class="nc">&nbsp;                .map(block -&gt; block.getBlocked().getUsername().toLowerCase())</b>
+<b class="nc">&nbsp;                .collect(Collectors.toSet());</b>
+&nbsp;
+<b class="nc">&nbsp;        List&lt;ForumPostDTO&gt; visiblePosts = allPosts.stream()</b>
+<b class="nc">&nbsp;                .filter(post -&gt; !blockedUsernames.contains(post.getPostedBy().toLowerCase()))</b>
+<b class="nc">&nbsp;                .map(ForumPostDTO::fromEntity)</b>
+<b class="nc">&nbsp;                .collect(Collectors.toList());</b>
+&nbsp;
+&nbsp;        // Send posts data to client
+<b class="nc">&nbsp;        ForumMessage response = new ForumMessage();</b>
+<b class="nc">&nbsp;        response.setType(&quot;POSTS_DATA&quot;);</b>
+<b class="nc">&nbsp;        response.getData().put(&quot;threadId&quot;, threadId.toString());</b>
+<b class="nc">&nbsp;        response.getData().put(&quot;posts&quot;, objectMapper.writeValueAsString(visiblePosts));</b>
+&nbsp;
+<b class="nc">&nbsp;        session.getBasicRemote().sendText(objectMapper.writeValueAsString(response));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void handleNewThread(String username, ForumMessage message) throws IOException {
+<b class="nc">&nbsp;        Long categoryId = Long.parseLong(message.getData().get(&quot;categoryId&quot;));</b>
+<b class="nc">&nbsp;        String title = message.getData().get(&quot;title&quot;);</b>
+<b class="nc">&nbsp;        String content = message.getData().get(&quot;content&quot;);</b>
+&nbsp;
+&nbsp;        // Create new thread and initial post
+<b class="nc">&nbsp;        ForumCategory category = categoryRepo.findById(categoryId).orElse(null);</b>
+<b class="nc">&nbsp;        if (category != null) {</b>
+<b class="nc">&nbsp;            ForumThread thread = new ForumThread();</b>
+<b class="nc">&nbsp;            thread.setTitle(title);</b>
+<b class="nc">&nbsp;            thread.setCategory(category);</b>
+<b class="nc">&nbsp;            thread.setCreatedBy(username);</b>
+<b class="nc">&nbsp;            thread = threadRepo.save(thread);</b>
+&nbsp;
+&nbsp;            // Create initial post
+<b class="nc">&nbsp;            ForumPost post = new ForumPost();</b>
+<b class="nc">&nbsp;            post.setThread(thread);</b>
+<b class="nc">&nbsp;            post.setContent(content);</b>
+<b class="nc">&nbsp;            post.setPostedBy(username);</b>
+<b class="nc">&nbsp;            postRepo.save(post);</b>
+&nbsp;
+&nbsp;            // Broadcast to all connected users
+<b class="nc">&nbsp;            broadcastThreadUpdate(thread);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private void handleNewPost(String username, ForumMessage message) throws IOException {
+<b class="nc">&nbsp;        Long threadId = Long.parseLong(message.getData().get(&quot;threadId&quot;));</b>
+<b class="nc">&nbsp;        String content = message.getData().get(&quot;content&quot;);</b>
+&nbsp;
+&nbsp;        // Create new post
+<b class="nc">&nbsp;        ForumThread thread = threadRepo.findById(threadId).orElse(null);</b>
+<b class="nc">&nbsp;        if (thread != null) {</b>
+<b class="nc">&nbsp;            ForumPost post = new ForumPost();</b>
+<b class="nc">&nbsp;            post.setThread(thread);</b>
+<b class="nc">&nbsp;            post.setContent(content);</b>
+<b class="nc">&nbsp;            post.setPostedBy(username);</b>
+<b class="nc">&nbsp;            post = postRepo.save(post);</b>
+&nbsp;
+&nbsp;            // Broadcast to all connected users
+<b class="nc">&nbsp;            broadcastPostUpdate(post);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private void sendForumCategories(Session session) throws IOException {
+&nbsp;        // Convert entities to DTOs to avoid lazy loading issues
+<b class="nc">&nbsp;        List&lt;ForumCategoryDTO&gt; categoryDTOs = categoryRepo.findAll().stream()</b>
+<b class="nc">&nbsp;                .map(ForumCategoryDTO::fromEntity)</b>
+<b class="nc">&nbsp;                .collect(Collectors.toList());</b>
+&nbsp;
+<b class="nc">&nbsp;        ForumMessage message = new ForumMessage();</b>
+<b class="nc">&nbsp;        message.setType(&quot;CATEGORIES_DATA&quot;);</b>
+<b class="nc">&nbsp;        message.getData().put(&quot;categories&quot;, objectMapper.writeValueAsString(categoryDTOs));</b>
+&nbsp;
+<b class="nc">&nbsp;        session.getBasicRemote().sendText(objectMapper.writeValueAsString(message));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void broadcastThreadUpdate(ForumThread thread) throws IOException {
+<b class="nc">&nbsp;        ForumThreadDTO threadDTO = ForumThreadDTO.fromEntityMinimal(thread);</b>
+&nbsp;
+<b class="nc">&nbsp;        ForumMessage message = new ForumMessage();</b>
+<b class="nc">&nbsp;        message.setType(&quot;NEW_THREAD_CREATED&quot;);</b>
+<b class="nc">&nbsp;        message.getData().put(&quot;categoryId&quot;, thread.getCategory().getId().toString());</b>
+<b class="nc">&nbsp;        message.getData().put(&quot;thread&quot;, objectMapper.writeValueAsString(threadDTO));</b>
+&nbsp;
+<b class="nc">&nbsp;        String messageJson = objectMapper.writeValueAsString(message);</b>
+<b class="nc">&nbsp;        for (Session session : sessionUsernameMap.keySet()) {</b>
+<b class="nc">&nbsp;            session.getBasicRemote().sendText(messageJson);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private void broadcastPostUpdate(ForumPost post) throws IOException {
+<b class="nc">&nbsp;        ForumPostDTO postDTO = ForumPostDTO.fromEntity(post);</b>
+&nbsp;
+<b class="nc">&nbsp;        ForumMessage message = new ForumMessage();</b>
+<b class="nc">&nbsp;        message.setType(&quot;NEW_POST_CREATED&quot;);</b>
+<b class="nc">&nbsp;        message.getData().put(&quot;threadId&quot;, post.getThread().getId().toString());</b>
+<b class="nc">&nbsp;        message.getData().put(&quot;post&quot;, objectMapper.writeValueAsString(postDTO));</b>
+&nbsp;
+<b class="nc">&nbsp;        String messageJson = objectMapper.writeValueAsString(message);</b>
+<b class="nc">&nbsp;        for (Session session : sessionUsernameMap.keySet()) {</b>
+<b class="nc">&nbsp;            session.getBasicRemote().sendText(messageJson);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private void handleEditPost(String username, ForumMessage message) throws IOException {
+<b class="nc">&nbsp;        Long postId = Long.parseLong(message.getData().get(&quot;postId&quot;));</b>
+<b class="nc">&nbsp;        String newContent = message.getData().get(&quot;content&quot;);</b>
+&nbsp;
+&nbsp;        // Fetch the post to check if the user is authorized to edit it
+<b class="nc">&nbsp;        ForumPost post = postRepo.findById(postId).orElse(null);</b>
+&nbsp;
+<b class="nc">&nbsp;        if (post != null) {</b>
+&nbsp;            // Only allow the original poster to edit their own posts
+<b class="nc">&nbsp;            if (post.getPostedBy().equals(username)) {</b>
+&nbsp;                // Update the post content
+<b class="nc">&nbsp;                post.setContent(newContent);</b>
+<b class="nc">&nbsp;                post = postRepo.save(post);</b>
+&nbsp;
+&nbsp;                // Convert to DTO and broadcast the edit to all connected users
+<b class="nc">&nbsp;                ForumPostDTO postDTO = ForumPostDTO.fromEntity(post);</b>
+&nbsp;
+<b class="nc">&nbsp;                ForumMessage editMessage = new ForumMessage();</b>
+<b class="nc">&nbsp;                editMessage.setType(&quot;POST_EDITED&quot;);</b>
+<b class="nc">&nbsp;                editMessage.getData().put(&quot;threadId&quot;, post.getThread().getId().toString());</b>
+<b class="nc">&nbsp;                editMessage.getData().put(&quot;post&quot;, objectMapper.writeValueAsString(postDTO));</b>
+&nbsp;
+<b class="nc">&nbsp;                String messageJson = objectMapper.writeValueAsString(editMessage);</b>
+<b class="nc">&nbsp;                for (Session session : sessionUsernameMap.keySet()) {</b>
+<b class="nc">&nbsp;                    session.getBasicRemote().sendText(messageJson);</b>
+&nbsp;                }
+&nbsp;            } else {
+&nbsp;                // Send an error message if the user is not authorized
+<b class="nc">&nbsp;                Session userSession = usernameSessionMap.get(username);</b>
+<b class="nc">&nbsp;                if (userSession != null) {</b>
+<b class="nc">&nbsp;                    ForumMessage errorMessage = new ForumMessage();</b>
+<b class="nc">&nbsp;                    errorMessage.setType(&quot;ERROR&quot;);</b>
+<b class="nc">&nbsp;                    errorMessage.getData().put(&quot;message&quot;, &quot;You are not authorized to edit this post&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;                    userSession.getBasicRemote().sendText(objectMapper.writeValueAsString(errorMessage));</b>
+&nbsp;                }
+&nbsp;            }
+&nbsp;        } else {
+&nbsp;            // Send an error message if the post doesn&#39;t exist
+<b class="nc">&nbsp;            Session userSession = usernameSessionMap.get(username);</b>
+<b class="nc">&nbsp;            if (userSession != null) {</b>
+<b class="nc">&nbsp;                ForumMessage errorMessage = new ForumMessage();</b>
+<b class="nc">&nbsp;                errorMessage.setType(&quot;ERROR&quot;);</b>
+<b class="nc">&nbsp;                errorMessage.getData().put(&quot;message&quot;, &quot;Post not found&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;                userSession.getBasicRemote().sendText(objectMapper.writeValueAsString(errorMessage));</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private void handleDeletePost(String username, ForumMessage message) throws IOException {
+<b class="nc">&nbsp;        Long postId = Long.parseLong(message.getData().get(&quot;postId&quot;));</b>
+&nbsp;
+&nbsp;        // Fetch the post to check if the user is authorized to delete it
+<b class="nc">&nbsp;        ForumPost post = postRepo.findById(postId).orElse(null);</b>
+&nbsp;
+<b class="nc">&nbsp;        if (post != null) {</b>
+&nbsp;            // Only allow the original poster or perhaps admins to delete
+<b class="nc">&nbsp;            if (post.getPostedBy().equals(username)) {</b>
+&nbsp;                // Get the thread ID before deleting for broadcast
+<b class="nc">&nbsp;                Long threadId = post.getThread().getId();</b>
+&nbsp;
+&nbsp;                // Delete the post
+<b class="nc">&nbsp;                postRepo.deleteById(postId);</b>
+&nbsp;
+&nbsp;                // Broadcast the deletion to all connected users
+<b class="nc">&nbsp;                ForumMessage deleteMessage = new ForumMessage();</b>
+<b class="nc">&nbsp;                deleteMessage.setType(&quot;POST_DELETED&quot;);</b>
+<b class="nc">&nbsp;                deleteMessage.getData().put(&quot;threadId&quot;, threadId.toString());</b>
+<b class="nc">&nbsp;                deleteMessage.getData().put(&quot;postId&quot;, postId.toString());</b>
+&nbsp;
+<b class="nc">&nbsp;                String messageJson = objectMapper.writeValueAsString(deleteMessage);</b>
+<b class="nc">&nbsp;                for (Session session : sessionUsernameMap.keySet()) {</b>
+<b class="nc">&nbsp;                    session.getBasicRemote().sendText(messageJson);</b>
+&nbsp;                }
+&nbsp;            } else {
+&nbsp;                // Send an error message if the user is not authorized
+<b class="nc">&nbsp;                Session userSession = usernameSessionMap.get(username);</b>
+<b class="nc">&nbsp;                if (userSession != null) {</b>
+<b class="nc">&nbsp;                    ForumMessage errorMessage = new ForumMessage();</b>
+<b class="nc">&nbsp;                    errorMessage.setType(&quot;ERROR&quot;);</b>
+<b class="nc">&nbsp;                    errorMessage.getData().put(&quot;message&quot;, &quot;You are not authorized to delete this post&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;                    userSession.getBasicRemote().sendText(objectMapper.writeValueAsString(errorMessage));</b>
+&nbsp;                }
+&nbsp;            }
+&nbsp;        } else {
+&nbsp;            // Send an error message if the post doesn&#39;t exist
+<b class="nc">&nbsp;            Session userSession = usernameSessionMap.get(username);</b>
+<b class="nc">&nbsp;            if (userSession != null) {</b>
+<b class="nc">&nbsp;                ForumMessage errorMessage = new ForumMessage();</b>
+<b class="nc">&nbsp;                errorMessage.setType(&quot;ERROR&quot;);</b>
+<b class="nc">&nbsp;                errorMessage.getData().put(&quot;message&quot;, &quot;Post not found&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;                userSession.getBasicRemote().sendText(objectMapper.writeValueAsString(errorMessage));</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    @OnClose
+&nbsp;    public void onClose(Session session) {
+<b class="nc">&nbsp;        String username = sessionUsernameMap.get(session);</b>
+<b class="nc">&nbsp;        logger.info(&quot;Forum WebSocket connection closed for: &quot; + username);</b>
+&nbsp;
+&nbsp;        // Remove user connection
+<b class="nc">&nbsp;        sessionUsernameMap.remove(session);</b>
+<b class="nc">&nbsp;        usernameSessionMap.remove(username);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @OnError
+&nbsp;    public void onError(Session session, Throwable throwable) {
+<b class="nc">&nbsp;        logger.error(&quot;Forum WebSocket error: &quot; + throwable.getMessage());</b>
+<b class="nc">&nbsp;        throwable.printStackTrace();</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-05-08 00:21</div>
+</div>
+</body>
+</html>

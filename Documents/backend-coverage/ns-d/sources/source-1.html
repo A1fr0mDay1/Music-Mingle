@@ -1,0 +1,198 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > GeniusLyricsSearch</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.coms3090.musicmingle.lyricSearch</a>
+</div>
+
+<h1>Coverage Summary for Class: GeniusLyricsSearch (com.coms3090.musicmingle.lyricSearch)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">GeniusLyricsSearch</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (2/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (4/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (16/32)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.coms3090.musicmingle.lyricSearch;
+&nbsp;
+&nbsp;import java.io.BufferedReader;
+&nbsp;import java.io.InputStreamReader;
+&nbsp;import java.net.HttpURLConnection;
+&nbsp;import java.net.URL;
+&nbsp;import java.net.URLEncoder;
+&nbsp;import java.nio.charset.StandardCharsets;
+&nbsp;import org.json.JSONArray;
+&nbsp;import org.json.JSONObject;
+&nbsp;
+<b class="nc">&nbsp;public class GeniusLyricsSearch {</b>
+&nbsp;    private static final String API_BASE_URL = &quot;https://api.genius.com&quot;;
+&nbsp;    private static final String CLIENT_ID = &quot;M6OgNsMKBokir5gP2ndnSbidsoB Z9okZ9G8hT8XymveoUYvylzaTIF&quot;; // Remove the space I added
+&nbsp;    private static final String CLIENT_SECRET = &quot;398aZiDrREDbyh2ep6mhaBiZbviMCYQeJC0mDs0u39b6VhY6NTpRSBJZezfZypooVUtUw5Q9UMJ6nMJsLmv2bA&quot;; // Replace with your actual client secret
+&nbsp;    private static final String ACCESS_TOKEN = &quot;YlIZuIh5Udsn-arwVtoHZHmjFt9FXKwnWEUVrunk6gKYIOaKGdUx6rm23GiQ4qBO&quot;; // Generate and add your access token
+&nbsp;
+&nbsp;    public static void main(String[] args) {
+&nbsp;        try {
+<b class="fc">&nbsp;            String searchQuery = &quot;whatever lyrics you want to search for&quot;; // Example search</b>
+<b class="fc">&nbsp;            searchLyrics(searchQuery);</b>
+&nbsp;        } catch (Exception e) {
+<b class="nc">&nbsp;            e.printStackTrace();</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    //Not tested because works with real urls
+&nbsp;    public static void searchLyrics(String query) throws Exception {
+&nbsp;        // URL encode the search query
+<b class="nc">&nbsp;        String encodedQuery = URLEncoder.encode(query, StandardCharsets.UTF_8.toString());</b>
+<b class="nc">&nbsp;        String searchUrl = API_BASE_URL + &quot;/search?q=&quot; + encodedQuery;</b>
+&nbsp;
+<b class="nc">&nbsp;        URL url = new URL(searchUrl);</b>
+<b class="nc">&nbsp;        HttpURLConnection connection = (HttpURLConnection) url.openConnection();</b>
+&nbsp;
+&nbsp;        // Set request method and headers
+<b class="nc">&nbsp;        connection.setRequestMethod(&quot;GET&quot;);</b>
+<b class="nc">&nbsp;        connection.setRequestProperty(&quot;Authorization&quot;, &quot;Bearer &quot; + ACCESS_TOKEN);</b>
+&nbsp;
+&nbsp;        // Get response
+<b class="nc">&nbsp;        int responseCode = connection.getResponseCode();</b>
+<b class="nc">&nbsp;        if (responseCode == HttpURLConnection.HTTP_OK) {</b>
+<b class="nc">&nbsp;            BufferedReader in = new BufferedReader(new InputStreamReader(connection.getInputStream()));</b>
+&nbsp;            String inputLine;
+<b class="nc">&nbsp;            StringBuilder response = new StringBuilder();</b>
+&nbsp;
+<b class="nc">&nbsp;            while ((inputLine = in.readLine()) != null) {</b>
+<b class="nc">&nbsp;                response.append(inputLine);</b>
+&nbsp;            }
+&nbsp;            in.close();
+&nbsp;
+&nbsp;            // Parse JSON response
+<b class="nc">&nbsp;            parseAndDisplayResults(response.toString());</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            System.out.println(&quot;Error: &quot; + responseCode);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private static void parseAndDisplayResults(String jsonResponse) {
+<b class="fc">&nbsp;        JSONObject responseJson = new JSONObject(jsonResponse);</b>
+<b class="fc">&nbsp;        JSONObject responseObject = responseJson.getJSONObject(&quot;response&quot;);</b>
+<b class="fc">&nbsp;        JSONArray hits = responseObject.getJSONArray(&quot;hits&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;        if (hits.length() == 0) {</b>
+<b class="fc">&nbsp;            System.out.println(&quot;No results found&quot;);</b>
+&nbsp;            return;
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        System.out.println(&quot;Search Results:&quot;);</b>
+<b class="fc">&nbsp;        for (int i = 0; i &lt; hits.length(); i++) {</b>
+<b class="fc">&nbsp;            JSONObject hit = hits.getJSONObject(i);</b>
+<b class="fc">&nbsp;            JSONObject result = hit.getJSONObject(&quot;result&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;            String title = result.getString(&quot;title&quot;);</b>
+<b class="fc">&nbsp;            String artist = result.getJSONObject(&quot;primary_artist&quot;).getString(&quot;name&quot;);</b>
+<b class="fc">&nbsp;            String url = result.getString(&quot;url&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;            System.out.println((i + 1) + &quot;. &quot; + title + &quot; by &quot; + artist);</b>
+<b class="fc">&nbsp;            System.out.println(&quot;   URL: &quot; + url);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-05-08 00:21</div>
+</div>
+</body>
+</html>
